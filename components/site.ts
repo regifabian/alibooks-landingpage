@@ -4,13 +4,14 @@ export const site = {
   version: "1.0.0",
   /** Tahun di footer (ditulis tetap karena halaman di-prerender). */
   year: 2026,
-  repoUrl: "https://github.com/regifabian/alibooks-landingpage",
-  /** Halaman rilis terbaru di GitHub. */
-  releasesUrl: "https://github.com/regifabian/alibooks-landingpage/releases/latest",
+  /** Repo app Flutter Ali Books (dipakai di footer). */
+  repoUrl: "https://github.com/regifabian/alibooks",
+  /** Link tombol "Lihat di GitHub" (repo app Flutter). */
+  releasesUrl: "https://github.com/regifabian/alibooks",
   /**
-   * Link unduh langsung APK dari rilis terbaru. Nama file di bagian Assets
-   * rilis GitHub harus persis "Ali-Books.apk".
+   * Link unduh langsung APK dari rilis terbaru repo `alibooks`. Nama file di
+   * bagian Assets rilis GitHub harus persis "Ali-Books.apk".
    */
   apkUrl:
-    "https://github.com/regifabian/alibooks-landingpage/releases/latest/download/Ali-Books.apk",
+    "https://github.com/regifabian/alibooks/releases/latest/download/Ali-Books.apk",
 };

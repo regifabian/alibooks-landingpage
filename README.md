@@ -12,7 +12,7 @@ A clean, fast website that introduces the app and lets anyone download it in one
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-### [⬇️ Download Ali Books for Android](https://github.com/regifabian/alibooks-landingpage/releases/latest/download/Ali-Books.apk)
+### [⬇️ Download Ali Books for Android](https://github.com/regifabian/alibooks/releases/latest/download/Ali-Books.apk)
 
 </div>
 
@@ -102,11 +102,11 @@ npm run start
 
 ## 📦 Releasing a New App Version
 
-The download button always points to the **latest GitHub Release**, so you never have to change the link.
+The download button always points to the **latest GitHub Release** of the [`alibooks`](https://github.com/regifabian/alibooks) repo, so you never have to change the link.
 
 1. Build the APK in the `alibooks` project: `flutter build apk --release`
 2. Rename the file to exactly **`Ali-Books.apk`** ⚠️ *(the name must match, or the link breaks)*
-3. On GitHub, open **Releases** → **Draft a new release**
+3. In the [`alibooks`](https://github.com/regifabian/alibooks) repo on GitHub, open **Releases** → **Draft a new release**
 4. Fill in a **tag** (for example `v1.0.1`), attach `Ali-Books.apk`, and publish
 5. Update `version` in [`components/site.ts`](components/site.ts) so the website shows the new number
 

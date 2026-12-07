@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
+import AppPrototype from "@/components/AppPrototype";
 import {
   CartScreen,
   CatalogScreen,
@@ -30,6 +31,7 @@ const NAV_LINKS = [
   { href: "#fitur", label: "Fitur" },
   { href: "#cara-kerja", label: "Cara Kerja" },
   { href: "#tampilan", label: "Tampilan" },
+  { href: "#coba", label: "Coba App" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -92,6 +94,25 @@ const STEPS = [
   {
     title: "Checkout",
     text: "Kirim pesanan dan konfirmasi dengan admin lewat WhatsApp.",
+  },
+];
+
+const TRY_STEPS = [
+  {
+    title: "Masuk ke akun",
+    text: "Tekan Sign In atau Sign Up. Data akun sudah diisi contoh, jadi langsung tekan tombolnya.",
+  },
+  {
+    title: "Buka keranjang",
+    text: "Ketuk ikon keranjang di pojok kanan atas. Keranjang sudah berisi beberapa buku contoh yang jumlahnya bisa diatur.",
+  },
+  {
+    title: "Jelajahi & simpan buku",
+    text: "Cari di Katalog, pilih kategori, ketuk hati untuk Wishlist, atau geser layar ke kiri/kanan untuk pindah tab.",
+  },
+  {
+    title: "Checkout pesanan",
+    text: "Tekan Checkout dan konfirmasi. Pesanan baru muncul di Profile → Transaction History dan bisa dibatalkan selama masih diproses.",
   },
 ];
 
@@ -344,6 +365,41 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ───────────── Interactive prototype ───────────── */}
+        <section id="coba" className="scroll-mt-20 bg-cloud py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
+            <Reveal>
+              <p className="text-sm font-semibold uppercase tracking-widest text-brand-soft">
+                Coba langsung
+              </p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+                Rasakan alurnya sebelum mengunduh
+              </h2>
+              <p className="mt-4 max-w-xl leading-relaxed text-muted">
+                Ini prototype interaktif yang meniru alur app Ali Books. Semua tombolnya bisa
+                diklik — dari login, belanja, sampai checkout. Datanya hanya contoh dan tidak
+                tersimpan ke mana pun.
+              </p>
+              <ol className="mt-8 space-y-4">
+                {TRY_STEPS.map((s, i) => (
+                  <li key={s.title} className="flex gap-4">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="font-semibold text-ink">{s.title}</p>
+                      <p className="mt-0.5 text-sm leading-relaxed text-muted">{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+            <Reveal delay={150} className="flex justify-center">
+              <AppPrototype />
+            </Reveal>
+          </div>
+        </section>
+
         {/* ───────────── Download CTA ───────────── */}
         <section id="download" className="scroll-mt-20 px-5 pb-24">
           <Reveal>
@@ -370,7 +426,7 @@ export default function Home() {
                       className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-white/10"
                     >
                       <GithubIcon size={18} />
-                      Lihat rilis di GitHub
+                      Lihat di GitHub
                     </a>
                   </div>
                   <p className="mt-4 text-xs text-white/50">
