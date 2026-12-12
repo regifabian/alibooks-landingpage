@@ -10,7 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { CartIcon, ChatIcon, HeartIcon, PinIcon, ReceiptIcon, SearchIcon, UserIcon } from "./icons";
+import { CartIcon, HeartIcon, PinIcon, ReceiptIcon, SearchIcon, UserIcon } from "./icons";
 
 /*
  * Prototype interaktif app Ali Books.
@@ -74,13 +74,15 @@ type Route =
  */
 type RouteAnim = "none" | "slide" | "fade";
 
-type Status = "processing" | "completed" | "cancelled";
+type Status = "pending" | "processing" | "completed" | "cancelled";
 const STATUS_LABEL: Record<Status, string> = {
+  pending: "Menunggu Pembayaran",
   processing: "Diproses",
   completed: "Selesai",
   cancelled: "Dibatalkan",
 };
 const STATUS_STYLE: Record<Status, string> = {
+  pending: "bg-blue-100 text-blue-700",
   processing: "bg-amber-100 text-amber-700",
   completed: "bg-green-100 text-green-700",
   cancelled: "bg-red-100 text-red-600",
@@ -150,6 +152,7 @@ type Proto = {
   deleteAddress: (id: number) => void;
   setDefaultAddress: (id: number) => void;
   orders: Order[];
+  payOrder: (id: string) => void;
   cancelOrder: (id: string) => void;
   user: { name: string; email: string };
   setUser: (u: { name: string; email: string }) => void;
@@ -965,49 +968,41 @@ function OrderSummary({ order }: { order: Order }) {
 }
 
 function CheckoutScreen({ orderId }: { orderId: string }) {
-  const { orders, showToast, pop } = useProto();
+  const { orders, payOrder, replace } = useProto();
   const order = orders.find((o) => o.id === orderId)!;
-  const [loading, setLoading] = useState(true);
+  const [paying, setPaying] = useState(false);
 
+  // Simulasi halaman Midtrans: tunggu sebentar, lalu anggap sudah dibayar.
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1400);
+    if (!paying) return;
+    const t = setTimeout(() => {
+      payOrder(orderId);
+      replace({ name: "order", orderId });
+    }, 1400);
     return () => clearTimeout(t);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paying]);
 
-  if (loading) {
+  if (paying) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3">
         <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-brand/20 border-t-brand" />
-        <p className="text-[11px] font-medium text-muted">Memproses pesananmu...</p>
+        <p className="text-[11px] font-medium text-muted">Simulasi pembayaran Midtrans...</p>
       </div>
     );
   }
 
   return (
     <div className="flex h-full flex-col">
-      <div className="shrink-0 px-4 pb-2 pt-8 text-center text-[13px] font-bold text-brand">Checkout</div>
+      <BackHeader title="Checkout" />
       <Scroll className="px-3 pb-3">
-        <div className="flex flex-col items-center pb-3 pt-1 text-center">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-accent/30 text-brand">
-            <ReceiptIcon size={22} />
-          </span>
-          <p className="mt-2 text-[13px] font-bold">Detail Pesanan</p>
-          <p className="text-[9.5px] text-muted">
-            Pesanan <b className="text-ink">{order.id}</b> berhasil dibuat. Konfirmasi ke admin lewat WhatsApp. Terima kasih.
-          </p>
-        </div>
         <OrderSummary order={order} />
       </Scroll>
       <div className="shrink-0 space-y-2 px-3 pb-5 pt-1">
-        <PrimaryButton
-          variant="accent"
-          onClick={() => showToast("Di app asli, detail pesanan dikirim ke WhatsApp admin.")}
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <ChatIcon size={13} /> WhatsApp
-          </span>
-        </PrimaryButton>
-        <PrimaryButton onClick={pop}>Selesai</PrimaryButton>
+        <p className="text-center text-[9px] text-muted">
+          Pembayaran lewat Midtrans: QRIS, e-wallet, atau virtual account.
+        </p>
+        <PrimaryButton onClick={() => setPaying(true)}>Bayar Sekarang</PrimaryButton>
       </div>
     </div>
   );
@@ -1149,7 +1144,7 @@ function HistoryScreen() {
     <div className="flex h-full flex-col">
       <BackHeader title="Transaction History" />
       <div className="no-scrollbar flex shrink-0 gap-1.5 overflow-x-auto px-3 pb-2.5">
-        {(["all", "processing", "completed", "cancelled"] as const).map((s) => (
+        {(["all", "pending", "processing", "completed", "cancelled"] as const).map((s) => (
           <button
             key={s}
             onClick={() => setFilter(s)}
@@ -1205,7 +1200,7 @@ function HistoryScreen() {
 }
 
 function OrderDetailScreen({ orderId }: { orderId: string }) {
-  const { orders, cancelOrder, showDialog } = useProto();
+  const { orders, replace, cancelOrder, showDialog } = useProto();
   const order = orders.find((o) => o.id === orderId)!;
   return (
     <div className="flex h-full flex-col">
@@ -1219,8 +1214,9 @@ function OrderDetailScreen({ orderId }: { orderId: string }) {
         </div>
         <OrderSummary order={order} />
       </Scroll>
-      {order.status === "processing" && (
-        <div className="shrink-0 px-3 pb-5 pt-1">
+      {order.status === "pending" && (
+        <div className="shrink-0 space-y-2 px-3 pb-5 pt-1">
+          <PrimaryButton onClick={() => replace({ name: "checkout", orderId: order.id }, "fade")}>Bayar Sekarang</PrimaryButton>
           <PrimaryButton
             variant="danger"
             onClick={() =>
@@ -1248,7 +1244,8 @@ function OrderDetailScreen({ orderId }: { orderId: string }) {
 const PROTO_FAQ = [
   ["Bagaimana cara mencari buku?", "Buka tab Katalog, lalu ketik judul atau nama penulis di kolom Search, atau pilih kategori."],
   ["Apa fungsi Wishlist?", "Wishlist menyimpan buku yang kamu sukai supaya mudah ditemukan lagi nanti."],
-  ["Bagaimana cara memesan buku?", "Tambahkan buku ke keranjang, tekan Checkout, lalu konfirmasi pesanan ke admin lewat WhatsApp."],
+  ["Bagaimana cara memesan buku?", "Tambahkan buku ke keranjang, tekan Checkout, lalu Bayar Sekarang."],
+  ["Bagaimana cara membayar pesanan?", "Bayar lewat Midtrans dengan QRIS, e-wallet, atau virtual account. Statusnya berubah otomatis setelah pembayaran diterima."],
   ["Di mana saya bisa melihat riwayat pesanan?", "Buka Profile → Transaction History."],
   ["Bagaimana cara mengubah alamat?", "Buka Profile → Address untuk menambah, menghapus, atau mengganti alamat utama."],
 ];
@@ -1547,7 +1544,7 @@ function PrototypePhone({ start }: { start: boolean }) {
         id,
         date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }),
         items: Object.entries(cart).map(([bid, qty]) => ({ id: Number(bid), qty })),
-        status: "processing",
+        status: "pending",
         address: addr ? `${addr.label} · ${addr.detail}` : "-",
       };
       setOrders((o) => [order, ...o]);
@@ -1582,6 +1579,10 @@ function PrototypePhone({ start }: { start: boolean }) {
       showToast("Alamat utama diperbarui");
     },
     orders,
+    payOrder: (id) => {
+      setOrders((list) => list.map((o) => (o.id === id ? { ...o, status: "processing" } : o)));
+      showToast("Pembayaran berhasil (simulasi)");
+    },
     cancelOrder: (id) => {
       setOrders((list) => list.map((o) => (o.id === id ? { ...o, status: "cancelled" } : o)));
       showToast(`Pesanan ${id} dibatalkan`);

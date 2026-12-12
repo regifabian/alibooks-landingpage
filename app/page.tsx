@@ -13,7 +13,7 @@ import {
   AndroidIcon,
   ArrowRightIcon,
   CartIcon,
-  ChatIcon,
+  CardIcon,
   DownloadIcon,
   GithubIcon,
   HeartIcon,
@@ -52,9 +52,9 @@ const FEATURES = [
     text: "Kumpulkan beberapa buku sekaligus, atur jumlahnya, dan lihat total belanja beserta ongkir secara langsung.",
   },
   {
-    icon: <ChatIcon />,
-    title: "Pesan lewat WhatsApp",
-    text: "Setelah checkout, pesananmu dikirim ke admin lewat WhatsApp untuk dikonfirmasi. Cepat dan jelas.",
+    icon: <CardIcon />,
+    title: "Bayar langsung di aplikasi",
+    text: "Bayar lewat Midtrans dengan QRIS, e-wallet, atau virtual account. Statusnya berubah otomatis setelah pembayaran diterima.",
   },
   {
     icon: <PinIcon />,
@@ -64,7 +64,7 @@ const FEATURES = [
   {
     icon: <ReceiptIcon />,
     title: "Riwayat transaksi",
-    text: "Pantau status setiap pesanan — diproses, selesai, atau dibatalkan — dan batalkan selama masih diproses.",
+    text: "Pantau status setiap pesanan, dari menunggu pembayaran sampai selesai, dan batalkan selama belum dibayar.",
   },
   {
     icon: <UserIcon />,
@@ -93,7 +93,7 @@ const STEPS = [
   },
   {
     title: "Checkout",
-    text: "Kirim pesanan dan konfirmasi dengan admin lewat WhatsApp.",
+    text: "Tekan Bayar Sekarang, lalu bayar dengan QRIS, e-wallet, atau virtual account.",
   },
 ];
 
@@ -112,7 +112,7 @@ const TRY_STEPS = [
   },
   {
     title: "Checkout pesanan",
-    text: "Tekan Checkout dan konfirmasi. Pesanan baru muncul di Profile → Transaction History dan bisa dibatalkan selama masih diproses.",
+    text: "Tekan Checkout, lalu Bayar Sekarang. Pembayarannya hanya simulasi. Pesanan muncul di Profile → Transaction History.",
   },
 ];
 
@@ -127,7 +127,7 @@ const FAQS = [
   },
   {
     q: "Bagaimana cara membayar pesanan?",
-    a: "Setelah checkout, detail pesananmu dikirim ke admin lewat WhatsApp. Admin akan mengonfirmasi pesanan dan menjelaskan cara pembayarannya.",
+    a: "Tekan Bayar Sekarang setelah checkout, lalu pilih QRIS, e-wallet, atau virtual account di halaman Midtrans. Selesaikan pembayaran dalam 60 menit. Statusnya berubah otomatis setelah pembayaran diterima.",
   },
   {
     q: "Muncul peringatan saat memasang APK, apakah aman?",
@@ -275,7 +275,7 @@ export default function Home() {
             {[
               ["Gratis", "diunduh & dipakai"],
               ["Satu akun", "wishlist & alamat tersimpan"],
-              ["WhatsApp", "konfirmasi pesanan cepat"],
+              ["QRIS & VA", "bayar langsung di aplikasi"],
               ["Android", "file APK siap pasang"],
             ].map(([big, small]) => (
               <div key={big}>

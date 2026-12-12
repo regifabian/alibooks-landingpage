@@ -62,10 +62,10 @@ export const CartIcon = (p: IconProps) => (
   </Base>
 );
 
-export const ChatIcon = (p: IconProps) => (
+export const CardIcon = (p: IconProps) => (
   <Base {...p}>
-    <path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z" />
-    <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
+    <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+    <path d="M2.5 10h19M6.5 15h4" />
   </Base>
 );
 
