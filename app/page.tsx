@@ -128,7 +128,7 @@ const FAQS = [
   },
   {
     q: "Bagaimana cara membayar pesanan?",
-    a: "Tekan Bayar Sekarang setelah checkout, lalu pilih QRIS, e-wallet, atau virtual account di halaman Midtrans. Selesaikan pembayaran dalam 60 menit. Statusnya berubah otomatis setelah pembayaran diterima.",
+    a: "Tekan Bayar Sekarang setelah checkout, lalu pilih QRIS, e-wallet, atau virtual account di halaman Midtrans. Selesaikan pembayaran dalam 60 menit. Statusnya berubah otomatis setelah pembayaran diterima. Saat ini pembayaran masih dalam mode uji coba (Sandbox), jadi pesanan belum diproses sebagai pembelian sungguhan.",
   },
   {
     q: "Muncul peringatan saat memasang APK, apakah aman?",

@@ -1,7 +1,7 @@
 /** Pengaturan link & info rilis. Ubah di sini kalau versi / repo berganti. */
 export const site = {
   name: "Ali Books",
-  version: "1.0.0",
+  version: "1.1.0",
   /** Tahun di footer (ditulis tetap karena halaman di-prerender). */
   year: 2026,
   /** Repo app Flutter Ali Books (dipakai di footer). */

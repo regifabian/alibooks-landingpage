@@ -1263,7 +1263,7 @@ function AboutScreen() {
       <div className="flex flex-1 flex-col items-center px-6 pt-10 text-center">
         <Image src="/logo.webp" alt="" width={72} height={72} />
         <p className="mt-2 text-[18px] font-bold text-brand">Ali Books</p>
-        <p className="text-[10px] text-muted">Version 1.0.0</p>
+        <p className="text-[10px] text-muted">Version 1.1.0</p>
         <p className="mt-4 text-[10.5px] leading-relaxed text-muted">
           Aplikasi toko buku untuk mencari, menyimpan, dan memesan buku dengan mudah.
         </p>
