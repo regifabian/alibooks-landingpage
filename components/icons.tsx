@@ -119,6 +119,18 @@ export const ArrowRightIcon = (p: IconProps) => (
   </Base>
 );
 
+export const MenuIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Base>
+);
+
+export const CloseIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M6 6l12 12M18 6 6 18" />
+  </Base>
+);
+
 export const GithubIcon = ({ size = 20, ...p }: IconProps) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"

@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Sembunyikan logo Next.js di pojok layar saat npm run dev. Error tetap ditampilkan.
+  devIndicators: false,
   experimental: {
     agentFeedback: true,
   },

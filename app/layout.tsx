@@ -20,10 +20,25 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * Saat halaman di-refresh, mulai lagi dari paling atas: posisi scroll lama tidak
+ * dipulihkan dan tujuan menu (mis. #faq) dihapus dari URL. Link langsung ke
+ * section tetap berfungsi. scrollRestoration diatur di setiap kunjungan, bukan
+ * hanya saat refresh, karena browser membacanya sebelum script ini berjalan.
+ */
+const SCROLL_TOP_ON_RELOAD = `
+history.scrollRestoration = "manual";
+if (location.hash && performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  history.replaceState(history.state, "", location.pathname + location.search);
+}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" className={`${poppins.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        <script dangerouslySetInnerHTML={{ __html: SCROLL_TOP_ON_RELOAD }} />
+        {children}
+      </body>
     </html>
   );
 }

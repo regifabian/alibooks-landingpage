@@ -58,7 +58,6 @@ const TAB_LABEL: Record<Tab, string> = {
 type Route =
   | { name: "detail"; id: number }
   | { name: "cart" }
-  | { name: "checkout"; orderId: string }
   | { name: "address" }
   | { name: "addressForm" }
   | { name: "history" }
@@ -70,9 +69,8 @@ type Route =
  * Animasi perpindahan halaman, disamakan dengan app Flutter (utils/nav_utils.dart):
  * - none  : noAnimRoute — dipakai hampir semua halaman (detail buku, menu profil, dll.)
  * - slide : slideRoute — hanya Keranjang & form alamat dari popup "Alamat Belum Ada"
- * - fade  : MaterialPageRoute bawaan Android — halaman Checkout
  */
-type RouteAnim = "none" | "slide" | "fade";
+type RouteAnim = "none" | "slide";
 
 type Status = "pending" | "processing" | "completed" | "cancelled";
 const STATUS_LABEL: Record<Status, string> = {
@@ -916,7 +914,7 @@ function CartScreen() {
   );
 }
 
-/* ────────────────────────── Checkout ────────────────────────── */
+/* ────────────────────────── Ringkasan pesanan ────────────────────────── */
 
 function OrderSummary({ order }: { order: Order }) {
   const { user } = useProto();
@@ -962,47 +960,6 @@ function OrderSummary({ order }: { order: Order }) {
           <span>Total Amount</span>
           <span>{rupiah(subtotal + DELIVERY_FEE)}</span>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function CheckoutScreen({ orderId }: { orderId: string }) {
-  const { orders, payOrder, replace } = useProto();
-  const order = orders.find((o) => o.id === orderId)!;
-  const [paying, setPaying] = useState(false);
-
-  // Simulasi halaman Midtrans: tunggu sebentar, lalu anggap sudah dibayar.
-  useEffect(() => {
-    if (!paying) return;
-    const t = setTimeout(() => {
-      payOrder(orderId);
-      replace({ name: "order", orderId });
-    }, 1400);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paying]);
-
-  if (paying) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-3">
-        <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-brand/20 border-t-brand" />
-        <p className="text-[11px] font-medium text-muted">Simulasi pembayaran Midtrans...</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex h-full flex-col">
-      <BackHeader title="Checkout" />
-      <Scroll className="px-3 pb-3">
-        <OrderSummary order={order} />
-      </Scroll>
-      <div className="shrink-0 space-y-2 px-3 pb-5 pt-1">
-        <p className="text-center text-[9px] text-muted">
-          Pembayaran lewat Midtrans: QRIS, e-wallet, atau virtual account.
-        </p>
-        <PrimaryButton onClick={() => setPaying(true)}>Bayar Sekarang</PrimaryButton>
       </div>
     </div>
   );
@@ -1200,8 +1157,30 @@ function HistoryScreen() {
 }
 
 function OrderDetailScreen({ orderId }: { orderId: string }) {
-  const { orders, replace, cancelOrder, showDialog } = useProto();
+  const { orders, payOrder, cancelOrder, showDialog, showToast } = useProto();
   const order = orders.find((o) => o.id === orderId)!;
+  const [paying, setPaying] = useState(false);
+
+  // Simulasi halaman Midtrans: tunggu sebentar, lalu anggap sudah dibayar.
+  useEffect(() => {
+    if (!paying) return;
+    const t = setTimeout(() => {
+      payOrder(orderId);
+      setPaying(false);
+    }, 1400);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paying]);
+
+  if (paying) {
+    return (
+      <div className="flex h-full flex-col items-center justify-center gap-3">
+        <span className="h-9 w-9 animate-spin rounded-full border-[3px] border-brand/20 border-t-brand" />
+        <p className="text-[11px] font-medium text-muted">Simulasi pembayaran Midtrans...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-full flex-col">
       <BackHeader title="Detail Transaksi" />
@@ -1216,7 +1195,10 @@ function OrderDetailScreen({ orderId }: { orderId: string }) {
       </Scroll>
       {order.status === "pending" && (
         <div className="shrink-0 space-y-2 px-3 pb-5 pt-1">
-          <PrimaryButton onClick={() => replace({ name: "checkout", orderId: order.id }, "fade")}>Bayar Sekarang</PrimaryButton>
+          <PrimaryButton onClick={() => setPaying(true)}>Bayar Sekarang</PrimaryButton>
+          <PrimaryButton variant="outline" onClick={() => showToast("Pembayaran belum diterima.")}>
+            Cek Status Pembayaran
+          </PrimaryButton>
           <PrimaryButton
             variant="danger"
             onClick={() =>
@@ -1435,8 +1417,6 @@ function RouteView({ route }: { route: Route }) {
       return <DetailScreen id={route.id} />;
     case "cart":
       return <CartScreen />;
-    case "checkout":
-      return <CheckoutScreen orderId={route.orderId} />;
     case "address":
       return <AddressScreen />;
     case "addressForm":
@@ -1495,7 +1475,7 @@ function PrototypePhone({ start }: { start: boolean }) {
     setTimeout(() => {
       setStack((s) => s.slice(0, -1));
       setLeaving(false);
-    }, top.anim === "slide" ? 300 : 200);
+    }, 300);
   };
   const goTab = (t: Tab, how: "tap" | "swipe" = "tap") => {
     setTabAnim(how === "swipe" ? (TABS.indexOf(t) > TABS.indexOf(tab) ? "next" : "prev") : null);
@@ -1549,7 +1529,7 @@ function PrototypePhone({ start }: { start: boolean }) {
       };
       setOrders((o) => [order, ...o]);
       setCart({});
-      replace({ name: "checkout", orderId: id }, "fade");
+      replace({ name: "order", orderId: id });
     },
     wishlist,
     toggleWish: (id) => {

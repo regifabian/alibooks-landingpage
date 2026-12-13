@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import AppPrototype from "@/components/AppPrototype";
+import MobileNav from "@/components/MobileNav";
 import {
   CartScreen,
   CatalogScreen,
@@ -204,12 +205,17 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <a
-            href="#download"
-            className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-soft"
-          >
-            Download
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="#download"
+              className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-soft"
+            >
+              Download
+            </a>
+            <MobileNav links={NAV_LINKS}>
+              <DownloadButton className="w-full" />
+            </MobileNav>
+          </div>
         </nav>
       </header>
 

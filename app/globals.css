@@ -72,18 +72,6 @@ body {
     opacity: 0;
   }
 }
-@keyframes proto-route-in {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
-@keyframes proto-route-out {
-  to {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
 @keyframes proto-tab-next {
   from {
     transform: translateX(35%);
@@ -134,12 +122,6 @@ body {
 }
 .proto-slide-out {
   animation: proto-leave 0.3s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards; /* easeInCubic */
-}
-.proto-fade-in {
-  animation: proto-route-in 0.3s ease-out;
-}
-.proto-fade-out {
-  animation: proto-route-out 0.2s ease-in forwards;
 }
 .proto-fade {
   animation: proto-fade 0.5s ease-out both;
