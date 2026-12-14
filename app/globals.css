@@ -30,6 +30,9 @@
   --color-danger-dark: #9b1c1c;
   --color-danger-light: #e05252;
 
+  --color-status-pending: #1d4ed8;
+  --color-status-pending-soft: #dbeafe;
+
   --shadow-soft: 0 8px 24px -12px rgb(20 52 31 / 0.18);
   --shadow-subtle: 0 4px 16px -8px rgb(20 52 31 / 0.12);
   --shadow-on-cover: 0 2px 10px rgb(20 52 31 / 0.28);
@@ -62,6 +65,15 @@
     var(--color-brand-dark),
     var(--color-brand-mid) 50%,
     var(--color-brand-light)
+  );
+}
+/* Ujung terangnya di luar bidang, untuk panel yang teksnya sampai ke sisi kanan. */
+@utility grad-brand-under-text {
+  background-image: linear-gradient(
+    var(--grad-angle, 105deg),
+    var(--color-brand-dark),
+    var(--color-brand-mid) 88%,
+    var(--color-brand-light) 180%
   );
 }
 @utility grad-brand-vertical {
@@ -178,6 +190,7 @@ body {
     font-size: 14px;
     font-weight: 600;
     line-height: 1.2;
+    white-space: nowrap;
     cursor: pointer;
   }
   .btn::before {

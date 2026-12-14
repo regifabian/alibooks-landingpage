@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import AppPrototype from "@/components/AppPrototype";
+import { PaymentPreview, ShelfPreview } from "@/components/FeaturePreviews";
 import MobileNav from "@/components/MobileNav";
 import NavLinks from "@/components/NavLinks";
 import PressEffect from "@/components/PressEffect";
@@ -22,6 +23,7 @@ import {
   GithubIcon,
   HeartIcon,
   PinIcon,
+  PlusIcon,
   ReceiptIcon,
   SearchIcon,
   ShieldIcon,
@@ -39,12 +41,24 @@ const NAV_LINKS = [
   { href: "#faq", label: "FAQ" },
 ];
 
-const FEATURES = [
+const MAIN_FEATURES = [
   {
     icon: <SearchIcon />,
     title: "Katalog & pencarian",
     text: "Jelajahi seluruh koleksi buku, saring berdasarkan kategori, atau cari langsung lewat judul dan nama penulis.",
+    preview: <ShelfPreview />,
+    className: "lg:col-span-7",
   },
+  {
+    icon: <CardIcon />,
+    title: "Bayar langsung di aplikasi",
+    text: "Bayar lewat Midtrans dengan QRIS, e-wallet, atau virtual account. Statusnya berubah otomatis setelah pembayaran diterima.",
+    preview: <PaymentPreview />,
+    className: "lg:col-span-5",
+  },
+];
+
+const FEATURES = [
   {
     icon: <HeartIcon />,
     title: "Wishlist",
@@ -54,11 +68,6 @@ const FEATURES = [
     icon: <CartIcon />,
     title: "Keranjang praktis",
     text: "Kumpulkan beberapa buku sekaligus, atur jumlahnya, dan lihat total belanja beserta ongkir secara langsung.",
-  },
-  {
-    icon: <CardIcon />,
-    title: "Bayar langsung di aplikasi",
-    text: "Bayar lewat Midtrans dengan QRIS, e-wallet, atau virtual account. Statusnya berubah otomatis setelah pembayaran diterima.",
   },
   {
     icon: <PinIcon />,
@@ -215,12 +224,12 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-fresh-light/20 blur-3xl"
+            className="pointer-events-none absolute -right-40 top-32 h-[520px] w-[520px] rounded-full bg-fresh-light/20 blur-3xl"
           />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 md:grid-cols-[1.1fr_1fr] md:pb-28 md:pt-20">
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-1.5 text-xs font-medium text-brand">
-                <span className="h-2 w-2 rounded-full bg-fresh" />
+              <span className="label-pill">
+                <span className="h-2 w-2 rounded-full bg-leaf" />
                 Versi {site.version} untuk Android
               </span>
               <h1 className="font-display mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-brand sm:text-5xl lg:text-6xl">
@@ -231,7 +240,7 @@ export default function Home() {
                 dan memesan buku jadi mudah — semuanya dari satu aplikasi yang ringan
                 dan nyaman dipakai.
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <DownloadButton />
                 <a
                   href="#fitur"
@@ -257,8 +266,10 @@ export default function Home() {
             <Reveal delay={150} className="relative flex justify-center">
               <div
                 aria-hidden="true"
-                className="absolute inset-x-8 top-10 bottom-0 rounded-[3rem] bg-brand md:inset-x-4"
-              />
+                className="grad-brand absolute inset-x-2 top-10 bottom-0 overflow-hidden rounded-section shadow-cover sm:inset-x-16 md:inset-x-0 lg:inset-x-4"
+              >
+                <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-mint/35 blur-3xl" />
+              </div>
               <PhoneFrame className="animate-float relative">
                 <HomeScreen />
               </PhoneFrame>
@@ -267,8 +278,8 @@ export default function Home() {
         </section>
 
         {/* ───────────── Highlight strip ───────────── */}
-        <section className="bg-brand text-white">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-10 text-center md:grid-cols-4">
+        <section className="px-5">
+          <div className="grad-brand-under-text mx-auto grid max-w-278 grid-cols-2 gap-x-4 gap-y-8 rounded-panel-lg px-5 py-10 text-center shadow-soft md:grid-cols-4 md:px-8 md:py-12">
             {[
               ["Gratis", "diunduh & dipakai"],
               ["Satu akun", "wishlist & alamat tersimpan"],
@@ -277,7 +288,7 @@ export default function Home() {
             ].map(([big, small]) => (
               <div key={big}>
                 <p className="font-display text-2xl font-bold text-fresh-light">{big}</p>
-                <p className="mt-1 text-sm text-white/70">{small}</p>
+                <p className="mt-1 text-sm text-white/85">{small}</p>
               </div>
             ))}
           </div>
@@ -293,11 +304,23 @@ export default function Home() {
                 text="Dari menemukan buku pertama sampai pesanan tiba, Ali Books menyiapkan alur yang sederhana dan jelas."
               />
             </Reveal>
-            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-12">
+              {MAIN_FEATURES.map((f, i) => (
+                <Reveal key={f.title} delay={i * 80} className={`min-w-0 ${f.className}`}>
+                  <div className="card flex h-full flex-col p-6 sm:p-7">
+                    <div className="grid h-12 w-12 place-items-center rounded-full bg-mint text-forest">
+                      {f.icon}
+                    </div>
+                    <h3 className="mt-5 font-display text-2xl font-bold text-ink">{f.title}</h3>
+                    <p className="mb-6 mt-2 max-w-lg leading-relaxed text-muted">{f.text}</p>
+                    <div className="flex-1">{f.preview}</div>
+                  </div>
+                </Reveal>
+              ))}
               {FEATURES.map((f, i) => (
-                <Reveal key={f.title} delay={(i % 4) * 80}>
+                <Reveal key={f.title} delay={(i % 3) * 80} className="lg:col-span-4">
                   <div className="card h-full p-6">
-                    <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand/8 text-brand">
+                    <div className="grid h-12 w-12 place-items-center rounded-full bg-mint text-forest">
                       {f.icon}
                     </div>
                     <h3 className="mt-5 font-display text-lg font-bold text-ink">{f.title}</h3>
@@ -322,7 +345,7 @@ export default function Home() {
               {STEPS.map((s, i) => (
                 <Reveal key={s.title} delay={i * 100}>
                   <li className="card h-full p-6">
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-sm font-bold text-white">
+                    <span className="grid grad-brand-subtle h-12 w-12 place-items-center rounded-full font-display text-lg font-bold text-white">
                       {i + 1}
                     </span>
                     <h3 className="mt-5 font-display text-lg font-bold text-ink">{s.title}</h3>
@@ -363,7 +386,7 @@ export default function Home() {
         </section>
 
         {/* ───────────── Interactive prototype ───────────── */}
-        <section id="coba" className="scroll-mt-20 bg-surface-soft py-24">
+        <section id="coba" className="scroll-mt-20 bg-background py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
             <Reveal>
               <p className="label-pill">Coba langsung</p>
@@ -378,7 +401,7 @@ export default function Home() {
               <ol className="mt-8 space-y-4">
                 {TRY_STEPS.map((s, i) => (
                   <li key={s.title} className="flex gap-4">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-white">
+                    <span className="grid h-8 w-8 grad-brand-subtle shrink-0 place-items-center rounded-full font-display text-sm font-bold text-white">
                       {i + 1}
                     </span>
                     <div>
@@ -398,21 +421,21 @@ export default function Home() {
         {/* ───────────── Download CTA ───────────── */}
         <section id="download" className="scroll-mt-20 px-5 pb-24">
           <Reveal>
-            <div className="relative mx-auto max-w-6xl overflow-hidden on-dark rounded-[2.5rem] bg-brand px-6 py-16 text-white sm:px-14">
+            <div className="relative mx-auto max-w-278 on-dark grad-brand overflow-hidden rounded-section px-6 py-14 text-white shadow-cover sm:px-14 sm:py-16">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-fresh-light/15 blur-3xl"
+                className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-mint/25 blur-3xl"
               />
               <div className="relative grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
                 <div>
                   <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
                     Siap mulai membaca?
                   </h2>
-                  <p className="mt-4 max-w-lg leading-relaxed text-white/75">
+                  <p className="mt-4 max-w-lg leading-relaxed text-white/85">
                     Unduh Ali Books sekarang dan temukan buku berikutnya yang ingin kamu
                     baca. Gratis, tanpa ribet.
                   </p>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <DownloadButton variant="light" />
                     <a
                       href={site.releasesUrl}
@@ -424,13 +447,13 @@ export default function Home() {
                       Lihat di GitHub
                     </a>
                   </div>
-                  <p className="mt-4 text-xs text-white/50">
+                  <p className="mt-4 text-xs text-white/85">
                     Versi {site.version} · File APK untuk Android
                   </p>
                 </div>
-                <div className="rounded-3xl bg-white/8 p-6 ring-1 ring-white/10">
-                  <p className="font-semibold">Cara memasang APK</p>
-                  <ol className="mt-4 space-y-4 text-sm text-white/75">
+                <div className="rounded-card bg-brand-dark/50 p-6 sm:p-7">
+                  <p className="font-display text-lg font-bold">Cara memasang APK</p>
+                  <ol className="mt-4 space-y-4 text-sm leading-relaxed text-white/90">
                     {[
                       "Unduh file Ali-Books.apk dengan tombol di samping.",
                       "Buka file tersebut dari notifikasi unduhan atau folder Download.",
@@ -461,10 +484,10 @@ export default function Home() {
               {FAQS.map((f) => (
                 <Reveal key={f.q}>
                   <details className="press card card-press group">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card px-6 py-5 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card px-6 py-5 font-semibold text-ink focus-visible:outline-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
                       {f.q}
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint text-brand transition-transform group-open:rotate-45">
-                        +
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint text-forest transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">
+                        <PlusIcon size={18} strokeWidth={2.2} />
                       </span>
                     </summary>
                     <p className="press-none px-6 pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
@@ -477,12 +500,12 @@ export default function Home() {
       </main>
 
       {/* ───────────── Footer ───────────── */}
-      <footer className="border-t border-black/5 bg-white">
+      <footer className="bg-surface-soft">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 py-10 md:flex-row">
           <div className="flex items-center gap-2">
             <Image src="/logo.webp" alt="" width={30} height={30} />
             <div>
-              <p className="font-bold text-brand">{site.name}</p>
+              <p className="font-display font-bold text-brand">{site.name}</p>
               <p className="text-xs text-muted">Temukan & pesan buku dari genggaman.</p>
             </div>
           </div>

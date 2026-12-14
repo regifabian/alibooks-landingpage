@@ -125,6 +125,12 @@ export const MenuIcon = (p: IconProps) => (
   </Base>
 );
 
+export const PlusIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </Base>
+);
+
 export const CloseIcon = (p: IconProps) => (
   <Base {...p}>
     <path d="M6 6l12 12M18 6 6 18" />
