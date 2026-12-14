@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { site } from "@/components/site";
 import "./globals.css";
 
 /** Judul, angka, dan harga. */
@@ -14,15 +15,26 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
+const SHARE_DESCRIPTION =
+  "Jelajahi koleksi buku, simpan wishlist, dan pesan dengan mudah dari satu aplikasi.";
+
 export const metadata: Metadata = {
   title: "Ali Books — Temukan & pesan buku dari genggamanmu",
   description:
     "Ali Books adalah aplikasi toko buku untuk Android. Jelajahi koleksi buku, simpan wishlist, dan pesan dengan mudah. Gratis diunduh.",
+  metadataBase: site.url ? new URL(site.url) : undefined,
+  // Gambarnya dari opengraph-image.tsx dan twitter-image.tsx.
   openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: site.name,
     title: "Ali Books",
-    description:
-      "Jelajahi koleksi buku, simpan wishlist, dan pesan dengan mudah dari satu aplikasi.",
-    images: ["/logo.webp"],
+    description: SHARE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ali Books",
+    description: SHARE_DESCRIPTION,
   },
 };
 

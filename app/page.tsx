@@ -408,9 +408,10 @@ export default function Home() {
 
         {/* ───────────── Interactive prototype ───────────── */}
         <section id="coba" className="anchor [--anchor-inset:6rem] bg-background py-24">
-          <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
-            <Reveal>
-              <p className="label-pill">Coba langsung</p>
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
+            {/* Di lg, pb-14 = tombol "Ulangi dari awal", supaya card sejajar tepi bawah HP. */}
+            <Reveal className="flex flex-col lg:pb-14">
+              <p className="label-pill self-start">Coba langsung</p>
               <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
                 Rasakan alurnya sebelum mengunduh
               </h2>
@@ -432,6 +433,17 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
+              <div className="mt-auto hidden pt-8 min-[880px]:block">
+                <div className="card flex items-center gap-4 p-5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-mint text-forest">
+                    <SwipeIcon />
+                  </span>
+                  <p className="text-sm leading-relaxed text-muted">
+                    Geser layar ke kiri atau kanan untuk pindah tab, atau tekan{" "}
+                    <span className="font-semibold text-ink">Ulangi dari awal</span> untuk mulai lagi.
+                  </p>
+                </div>
+              </div>
             </Reveal>
             <Reveal delay={150} className="flex justify-center">
               <AppPrototype />
@@ -476,7 +488,7 @@ export default function Home() {
                   <p className="font-display text-lg font-bold">Cara memasang APK</p>
                   <ol className="mt-4 space-y-4 text-sm leading-relaxed text-white/90">
                     {[
-                      "Unduh file Ali-Books.apk dengan tombol di samping.",
+                      "Unduh file Ali-Books.apk dengan tombol Download untuk Android.",
                       "Buka file tersebut dari notifikasi unduhan atau folder Download.",
                       "Jika diminta, izinkan pemasangan dari sumber ini.",
                       "Buka Ali Books, buat akun, dan mulai jelajahi buku.",

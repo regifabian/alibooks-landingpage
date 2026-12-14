@@ -1,6 +1,11 @@
 /** Pengaturan link & info rilis. Ubah di sini kalau versi / repo berganti. */
 export const site = {
   name: "Ali Books",
+  /**
+   * Alamat website, mis. "https://contoh.com", untuk URL gambar pratinjau link.
+   * Kosong = Next.js memakai domain dari Vercel, atau localhost di luar Vercel.
+   */
+  url: "",
   version: "1.1.0",
   /** Tahun di footer (ditulis tetap karena halaman di-prerender). */
   year: 2026,
