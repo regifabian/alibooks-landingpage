@@ -30,7 +30,7 @@ type Book = {
 };
 
 const CATEGORIES = ["Communication", "Finance", "Mindset", "Productivity"];
-const COLORS = ["#2d6a45", "#c9853a", "#3c4f6b", "#b4553d", "#5a7d6e", "#8a6a9c", "#4a6fa5", "#9c6a4a"];
+const COLORS = ["#2f7a4b", "#c9853a", "#3c4f6b", "#b4553d", "#5a7d6e", "#8a6a9c", "#4a6fa5", "#9c6a4a"];
 const PRICES = [89000, 75000, 120000, 64000, 98000, 55000, 110000, 82000];
 
 const BOOKS: Book[] = PRICES.map((price, i) => ({
@@ -83,7 +83,7 @@ const STATUS_STYLE: Record<Status, string> = {
   pending: "bg-blue-100 text-blue-700",
   processing: "bg-amber-100 text-amber-700",
   completed: "bg-green-100 text-green-700",
-  cancelled: "bg-red-100 text-red-600",
+  cancelled: "bg-danger-soft text-danger-text",
 };
 
 type Order = {
@@ -250,7 +250,7 @@ function TopBar({ title }: { title: string }) {
       >
         <CartIcon size={14} />
         {count > 0 && (
-          <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-accent px-1 text-[8px] font-bold text-brand-dark">
+          <span className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-mint px-1 text-[8px] font-bold text-forest">
             {count}
           </span>
         )}
@@ -306,7 +306,7 @@ function Stepper({ value, onChange, min = 1 }: { value: number; onChange: (v: nu
       <button
         onClick={() => onChange(Math.max(min, value - 1))}
         aria-label="Kurangi"
-        className="grid h-6 w-6 cursor-pointer place-items-center rounded-md bg-cloud"
+        className="grid h-6 w-6 cursor-pointer place-items-center rounded-md bg-mint"
       >
         −
       </button>
@@ -335,9 +335,9 @@ function PrimaryButton({
 }) {
   const styles = {
     brand: "bg-brand text-white",
-    accent: "bg-accent text-brand-dark",
+    accent: "bg-mint text-forest",
     outline: "border border-brand/25 bg-white text-brand",
-    danger: "bg-red-600 text-white",
+    danger: "bg-danger-text text-white",
   }[variant];
   return (
     <button
@@ -370,7 +370,7 @@ function Field({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-xl bg-[#d9d9d9] px-3 py-2 text-[11px] text-ink outline-none placeholder:text-muted/70 focus:ring-2 focus:ring-brand/30"
+        className="w-full rounded-xl bg-surface-soft px-3 py-2 text-[11px] text-ink outline-none placeholder:text-muted/70 focus:ring-2 focus:ring-brand/30"
       />
     </label>
   );
@@ -430,7 +430,7 @@ function AuthFlow({ onDone, playIntro, start }: { onDone: () => void; playIntro:
   const pill = "w-full cursor-pointer rounded-full py-3 text-[12px] font-semibold transition-transform active:scale-[0.98]";
 
   return (
-    <div className="flex h-full flex-col bg-mist">
+    <div className="flex h-full flex-col bg-background">
       <div className="flex flex-1 flex-col items-center justify-center pt-6">
         <div className={`proto-logo ${logoIn ? "is-in" : ""}`}>
           <Image src="/logo.webp" alt="" width={80} height={80} />
@@ -448,7 +448,7 @@ function AuthFlow({ onDone, playIntro, start }: { onDone: () => void; playIntro:
                   Dari satu halaman, banyak hal bisa berubah. Temukan bukumu dan pesan dengan mudah di Ali Books
                 </p>
                 <div className="mt-7 flex gap-3">
-                  <button onClick={() => switchTo("signin")} className={`${pill} bg-[#2d6a45] text-white`}>
+                  <button onClick={() => switchTo("signin")} className={`${pill} bg-leaf text-white`}>
                     Sign In
                   </button>
                   <button onClick={() => switchTo("signup")} className={`${pill} bg-white text-brand`}>
@@ -480,7 +480,7 @@ function AuthFlow({ onDone, playIntro, start }: { onDone: () => void; playIntro:
                     <Field label="Konfirmasi Password" type="password" value={confirm} onChange={setConfirm} placeholder="Ulangi password" />
                   )}
                 </div>
-                <button onClick={onDone} className={`${pill} mt-5 bg-[#2d6a45] text-white`}>
+                <button onClick={onDone} className={`${pill} mt-5 bg-leaf text-white`}>
                   {panel === "signin" ? "Sign In" : "Sign Up"}
                 </button>
                 <p className="mt-3 text-center text-[10.5px] text-white/80">
@@ -532,7 +532,7 @@ function HomeTab() {
               setCatalogCategory("All");
               goTab("catalog");
             }}
-            className="cursor-pointer text-[10px] font-semibold text-brand-soft"
+            className="cursor-pointer text-[10px] font-semibold text-leaf"
           >
             See All
           </button>
@@ -562,7 +562,7 @@ function HomeTab() {
               setCatalogCategory("All");
               goTab("catalog");
             }}
-            className="cursor-pointer text-[10px] font-semibold text-brand-soft"
+            className="cursor-pointer text-[10px] font-semibold text-leaf"
           >
             See All
           </button>
@@ -764,7 +764,7 @@ function ProfileTab() {
                 onConfirm: logout,
               })
             }
-            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl bg-white px-3.5 py-3 text-left text-[11px] font-semibold text-red-600 shadow-sm"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl bg-white px-3.5 py-3 text-left text-[11px] font-semibold text-danger-text shadow-sm"
           >
             <Svg d={ICON.logout} size={14} />
             Logout
@@ -983,7 +983,7 @@ function AddressScreen() {
                   <PinIcon size={12} className="text-brand" />
                   <span className="text-[11px] font-bold text-brand">{a.label}</span>
                   {a.isDefault && (
-                    <span className="ml-auto rounded-full bg-accent/30 px-2 py-0.5 text-[8.5px] font-semibold text-brand">Default</span>
+                    <span className="ml-auto rounded-full bg-mint px-2 py-0.5 text-[8.5px] font-semibold text-brand">Default</span>
                   )}
                 </div>
                 <p className="mt-1 font-semibold">
@@ -992,7 +992,7 @@ function AddressScreen() {
                 <p className="text-muted">{a.detail}</p>
                 <div className="mt-2 flex gap-3 border-t border-black/5 pt-2 font-semibold">
                   {!a.isDefault && (
-                    <button onClick={() => setDefaultAddress(a.id)} className="cursor-pointer text-brand-soft">
+                    <button onClick={() => setDefaultAddress(a.id)} className="cursor-pointer text-leaf">
                       Set as Default
                     </button>
                   )}
@@ -1008,7 +1008,7 @@ function AddressScreen() {
                         onConfirm: () => deleteAddress(a.id),
                       })
                     }
-                    className="ml-auto cursor-pointer text-red-600"
+                    className="ml-auto cursor-pointer text-danger-text"
                   >
                     Delete
                   </button>
@@ -1281,7 +1281,7 @@ function Dialog({ state, onClose }: { state: NonNullable<DialogState>; onClose: 
       <div className="proto-pop w-full rounded-2xl bg-white p-4 text-center shadow-xl">
         <span
           className={`mx-auto grid h-12 w-12 place-items-center rounded-full ${
-            state.danger ? "bg-red-100 text-red-600" : "bg-brand/10 text-brand"
+            state.danger ? "bg-danger-soft text-danger-text" : "bg-brand/10 text-brand"
           }`}
         >
           {state.icon}
@@ -1292,7 +1292,7 @@ function Dialog({ state, onClose }: { state: NonNullable<DialogState>; onClose: 
           <button
             onClick={onClose}
             className={`flex-1 cursor-pointer whitespace-nowrap rounded-xl py-2 text-[10.5px] font-semibold ${
-              state.danger ? "bg-cloud text-ink" : "bg-red-600 text-white"
+              state.danger ? "bg-mint text-ink" : "bg-danger-text text-white"
             }`}
           >
             {state.cancel ?? "Batal"}
@@ -1303,7 +1303,7 @@ function Dialog({ state, onClose }: { state: NonNullable<DialogState>; onClose: 
               state.onConfirm();
             }}
             className={`flex-1 cursor-pointer whitespace-nowrap rounded-xl py-2 text-[10.5px] font-semibold text-white ${
-              state.danger ? "bg-red-600" : "bg-brand-soft"
+              state.danger ? "bg-danger-text" : "bg-leaf"
             }`}
           >
             {state.confirm}
@@ -1336,7 +1336,7 @@ function NavBar() {
           onClick={() => goTab(t)}
           aria-label={TAB_LABEL[t]}
           className={`flex cursor-pointer items-center gap-1 rounded-full py-1.5 text-[10px] font-semibold transition-all duration-300 ${
-            t === tab ? "bg-accent px-3 text-brand-dark" : "px-2 hover:text-white"
+            t === tab ? "bg-mint px-3 text-forest" : "px-2 hover:text-white"
           }`}
         >
           {glyph(t)}
@@ -1380,7 +1380,7 @@ function MainShell() {
   };
 
   return (
-    <div className="proto-fade flex h-full flex-col bg-mist">
+    <div className="proto-fade flex h-full flex-col bg-background">
       <div
         className="relative flex-1 overflow-hidden"
         style={{ touchAction: "pan-y" }}
@@ -1586,7 +1586,7 @@ function PrototypePhone({ start }: { start: boolean }) {
 
   return (
     <ProtoContext.Provider value={ctx}>
-      <div className="relative h-[640px] w-[310px] max-w-full select-none rounded-[2.8rem] border-[10px] border-brand-dark bg-mist shadow-2xl shadow-brand/30">
+      <div className="relative h-[640px] w-[310px] max-w-full select-none rounded-[2.8rem] border-[10px] border-brand-dark bg-background shadow-2xl shadow-brand/30">
         <div className="absolute left-1/2 top-2 z-50 h-4 w-4 -translate-x-1/2 rounded-full bg-brand-dark" />
         <div className="relative h-full overflow-hidden rounded-[2.1rem] text-[11px] text-ink">
           {!signedIn ? (
@@ -1597,7 +1597,7 @@ function PrototypePhone({ start }: { start: boolean }) {
               {stack.map((s, i) => (
                 <div
                   key={s.key}
-                  className={`absolute inset-0 z-10 bg-mist ${
+                  className={`absolute inset-0 z-10 bg-background ${
                     leaving && i === stack.length - 1 ? `proto-${s.anim}-out` : `proto-${s.anim}-in`
                   }`}
                 >

@@ -155,8 +155,8 @@ function DownloadButton({
 }) {
   const styles =
     variant === "dark"
-      ? "bg-brand text-white hover:bg-brand-soft"
-      : "bg-accent text-brand-dark hover:bg-white focus-visible:outline-accent";
+      ? "bg-brand text-white hover:bg-leaf"
+      : "bg-fresh-light text-brand-dark hover:bg-white focus-visible:outline-fresh-light";
   return (
     <a
       href={site.apkUrl}
@@ -179,10 +179,10 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-semibold uppercase tracking-widest text-brand-soft">
+      <p className="text-sm font-semibold uppercase tracking-widest text-leaf">
         {eyebrow}
       </p>
-      <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+      <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
         {title}
       </h2>
       {text && <p className="mt-4 leading-relaxed text-muted">{text}</p>}
@@ -194,17 +194,17 @@ export default function Home() {
   return (
     <>
       {/* ───────────── Navbar ───────────── */}
-      <header className="sticky top-0 z-40 border-b border-black/5 bg-paper/80 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-black/5 bg-background/80 backdrop-blur-md">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <a href="#" className="flex items-center gap-2">
             <Image src="/logo.webp" alt="" width={34} height={34} preload />
-            <span className="text-lg font-bold text-brand">{site.name}</span>
+            <span className="font-display text-lg font-bold text-brand">{site.name}</span>
           </a>
           <NavLinks links={NAV_LINKS} />
           <div className="flex items-center gap-2">
             <a
               href="#download"
-              className="btn-press rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-soft"
+              className="btn-press rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-leaf"
             >
               Download
             </a>
@@ -220,15 +220,15 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent/20 blur-3xl"
+            className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-fresh-light/20 blur-3xl"
           />
           <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 md:grid-cols-[1.1fr_1fr] md:pb-28 md:pt-20">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-white px-3.5 py-1.5 text-xs font-medium text-brand">
-                <span className="h-2 w-2 rounded-full bg-accent" />
+                <span className="h-2 w-2 rounded-full bg-fresh" />
                 Versi {site.version} untuk Android
               </span>
-              <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-brand sm:text-5xl lg:text-6xl">
+              <h1 className="font-display mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-brand sm:text-5xl lg:text-6xl">
                 Temukan buku favoritmu, pesan dari genggaman.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
@@ -248,13 +248,13 @@ export default function Home() {
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
                 <span className="flex items-center gap-2">
-                  <AndroidIcon size={18} className="text-brand-soft" /> Android
+                  <AndroidIcon size={18} className="text-leaf" /> Android
                 </span>
                 <span className="flex items-center gap-2">
-                  <SparkIcon size={18} className="text-brand-soft" /> Gratis
+                  <SparkIcon size={18} className="text-leaf" /> Gratis
                 </span>
                 <span className="flex items-center gap-2">
-                  <ShieldIcon size={18} className="text-brand-soft" /> Akun pribadi
+                  <ShieldIcon size={18} className="text-leaf" /> Akun pribadi
                 </span>
               </div>
             </Reveal>
@@ -281,7 +281,7 @@ export default function Home() {
               ["Android", "file APK siap pasang"],
             ].map(([big, small]) => (
               <div key={big}>
-                <p className="text-2xl font-bold text-accent">{big}</p>
+                <p className="font-display text-2xl font-bold text-fresh-light">{big}</p>
                 <p className="mt-1 text-sm text-white/70">{small}</p>
               </div>
             ))}
@@ -305,7 +305,7 @@ export default function Home() {
                     <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand/8 text-brand">
                       {f.icon}
                     </div>
-                    <h3 className="mt-5 font-semibold text-ink">{f.title}</h3>
+                    <h3 className="mt-5 font-display text-lg font-bold text-ink">{f.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{f.text}</p>
                   </div>
                 </Reveal>
@@ -315,7 +315,7 @@ export default function Home() {
         </section>
 
         {/* ───────────── How it works ───────────── */}
-        <section id="cara-kerja" className="scroll-mt-20 bg-cloud py-24">
+        <section id="cara-kerja" className="scroll-mt-20 bg-surface-soft py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
               <SectionHeading
@@ -330,7 +330,7 @@ export default function Home() {
                     <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-sm font-bold text-white">
                       {i + 1}
                     </span>
-                    <h3 className="mt-5 font-semibold text-ink">{s.title}</h3>
+                    <h3 className="mt-5 font-display text-lg font-bold text-ink">{s.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
                   </li>
                 </Reveal>
@@ -368,13 +368,13 @@ export default function Home() {
         </section>
 
         {/* ───────────── Interactive prototype ───────────── */}
-        <section id="coba" className="scroll-mt-20 bg-cloud py-24">
+        <section id="coba" className="scroll-mt-20 bg-surface-soft py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
             <Reveal>
-              <p className="text-sm font-semibold uppercase tracking-widest text-brand-soft">
+              <p className="text-sm font-semibold uppercase tracking-widest text-leaf">
                 Coba langsung
               </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
                 Rasakan alurnya sebelum mengunduh
               </h2>
               <p className="mt-4 max-w-xl leading-relaxed text-muted">
@@ -408,11 +408,11 @@ export default function Home() {
             <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-brand px-6 py-16 text-white sm:px-14">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+                className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-fresh-light/15 blur-3xl"
               />
               <div className="relative grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
                 <div>
-                  <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                  <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
                     Siap mulai membaca?
                   </h2>
                   <p className="mt-4 max-w-lg leading-relaxed text-white/75">
@@ -425,7 +425,7 @@ export default function Home() {
                       href={site.releasesUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white/10 focus-visible:outline-accent"
+                      className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white/10 focus-visible:outline-fresh-light"
                     >
                       <GithubIcon size={18} />
                       Lihat di GitHub
@@ -445,7 +445,7 @@ export default function Home() {
                       "Buka Ali Books, buat akun, dan mulai jelajahi buku.",
                     ].map((t, i) => (
                       <li key={t} className="flex gap-3">
-                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-xs font-bold text-brand-dark">
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-fresh-light text-xs font-bold text-brand-dark">
                           {i + 1}
                         </span>
                         {t}
@@ -470,7 +470,7 @@ export default function Home() {
                   <details className="group rounded-2xl border border-black/5 bg-white px-6 py-5 open:shadow-sm">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {f.q}
-                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-cloud text-brand transition-transform group-open:rotate-45">
+                      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint text-brand transition-transform group-open:rotate-45">
                         +
                       </span>
                     </summary>

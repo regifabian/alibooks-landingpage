@@ -15,7 +15,7 @@ import {
  */
 
 const COVERS = [
-  "#2d6a45",
+  "#2f7a4b",
   "#c9853a",
   "#3c4f6b",
   "#b4553d",
@@ -53,7 +53,7 @@ export function PhoneFrame({
 }) {
   return (
     <div
-      className={`relative aspect-[9/19] w-[260px] rounded-[2.6rem] border-[10px] border-brand-dark bg-mist shadow-2xl shadow-brand/30 ${className}`}
+      className={`relative aspect-[9/19] w-[260px] rounded-[2.6rem] border-[10px] border-brand-dark bg-background shadow-2xl shadow-brand/30 ${className}`}
     >
       <div className="absolute left-1/2 top-2 z-10 h-4 w-4 -translate-x-1/2 rounded-full bg-brand-dark" />
       <div className="flex h-full flex-col overflow-hidden rounded-[2rem] text-[10px]">
@@ -76,7 +76,7 @@ function NavBar({ active }: { active: "home" | "catalog" | "wishlist" | "profile
         it.key === active ? (
           <div
             key={it.key}
-            className="flex items-center gap-1 rounded-full bg-accent px-2.5 py-1.5 font-semibold text-brand-dark"
+            className="flex items-center gap-1 rounded-full bg-mint px-2.5 py-1.5 font-semibold text-forest"
           >
             <NavGlyph k={it.key} />
             {it.label}
@@ -231,7 +231,7 @@ export function CartScreen() {
               <Bar w="40%" className="bg-ink/70" />
             </div>
             <div className="flex items-center gap-1 text-[9px] font-semibold">
-              <span className="grid h-4 w-4 place-items-center rounded bg-cloud">−</span>
+              <span className="grid h-4 w-4 place-items-center rounded bg-mint">−</span>
               {idx + 1}
               <span className="grid h-4 w-4 place-items-center rounded bg-brand text-white">+</span>
             </div>
@@ -269,7 +269,7 @@ export function ProfileScreen() {
   return (
     <>
       <div className="flex flex-col items-center rounded-b-3xl bg-brand pb-5 pt-9 text-white">
-        <div className="grid h-14 w-14 place-items-center rounded-full bg-white/80 text-mist">
+        <div className="grid h-14 w-14 place-items-center rounded-full bg-white/80 text-mint">
           <UserIcon size={30} className="text-muted/50" />
         </div>
         <div className="mt-2 flex items-center gap-1.5">
@@ -289,7 +289,7 @@ export function ProfileScreen() {
             <span className="text-brand/40">›</span>
           </div>
         ))}
-        <div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 font-semibold text-red-600">
+        <div className="flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 font-semibold text-danger-text">
           ↦ <span>Logout</span>
         </div>
       </div>

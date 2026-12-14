@@ -102,7 +102,7 @@ export default function MobileNav({
       <div
         id="menu-hp"
         onClick={onPanelClick}
-        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain rounded-b-3xl bg-paper px-5 pb-6 pt-3 shadow-xl shadow-brand-dark/10 ${fade} ${
+        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain rounded-b-3xl bg-background px-5 pb-6 pt-3 shadow-xl shadow-brand-dark/10 ${fade} ${
           open ? "" : "invisible -translate-y-3 opacity-0"
         }`}
       >
@@ -112,7 +112,7 @@ export default function MobileNav({
               <a
                 href={l.href}
                 aria-current={l.href === `#${active}` ? "true" : undefined}
-                className="flex min-h-12 items-center font-medium text-brand transition-colors hover:text-brand-soft"
+                className="flex min-h-12 items-center font-medium text-brand transition-colors hover:text-leaf"
               >
                 <span className="nav-label">{l.label}</span>
               </a>

@@ -1,17 +1,104 @@
 @import "tailwindcss";
 
-/* Warna disamakan dengan app Flutter Ali Books (lib/constants/app_colors.dart). */
+/*
+ * Token disamakan dengan app Flutter Ali Books (alibooks/lib/constants/):
+ * app_colors, app_gradients, app_shadows, app_radius, dan app_text.
+ */
 @theme inline {
   --color-brand: #183c25;
+  --color-forest: #14341f;
+  --color-leaf: #2f7a4b;
+  --color-leaf-text: #256b3e;
   --color-brand-dark: #0f2a18;
-  --color-brand-soft: #2d6a45;
-  --color-accent: #4edb7a;
-  --color-mist: #dddddd;
-  --color-cloud: #eaeaea;
-  --color-paper: #f5f5f4;
-  --color-ink: #1a1a1a;
-  --color-muted: #6b6b6b;
-  --font-sans: var(--font-poppins);
+  --color-brand-mid: #1e5a36;
+  --color-brand-light: #3a8f5b;
+  --color-moss: #7db88a;
+  --color-mint: #ddefe2;
+  --color-fresh-light: #8fd9a8;
+  --color-fresh: #4fb477;
+  --color-fresh-edge: #b8ebc9;
+
+  --color-background: #eef4ef;
+  --color-surface-soft: #f4f8f5;
+
+  --color-ink: #1a2a20;
+  --color-muted: #5f6b63;
+
+  --color-danger: #d14343;
+  --color-danger-soft: #fce8e6;
+  --color-danger-text: #b42318;
+  --color-danger-dark: #9b1c1c;
+  --color-danger-light: #e05252;
+
+  --shadow-soft: 0 8px 24px -12px rgb(20 52 31 / 0.18);
+  --shadow-subtle: 0 4px 16px -8px rgb(20 52 31 / 0.12);
+  --shadow-on-cover: 0 2px 10px rgb(20 52 31 / 0.28);
+  --shadow-cover: 0 14px 28px -10px rgb(20 52 31 / 0.28);
+  --shadow-cover-small: 0 7px 14px -5px rgb(20 52 31 / 0.28);
+  --shadow-bar: 0 -6px 24px -8px rgb(20 52 31 / 0.1);
+  --shadow-danger: 0 8px 20px -10px rgb(180 35 24 / 0.25);
+  --shadow-fresh: 0 6px 18px -6px rgb(79 180 119 / 0.4);
+
+  /* section dan panel-lg hanya untuk website; sisanya sama dengan AppRadius. */
+  --radius-section: 40px;
+  --radius-panel-lg: 32px;
+  --radius-panel: 28px;
+  --radius-card: 24px;
+  --radius-inner: 16px;
+  --radius-thumb: 12px;
+
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-bricolage);
+}
+
+/*
+ * Gradasi dari AppGradients. Arah Flutter mengikuti diagonal elemennya, jadi
+ * sudutnya bergantung pada bentuk: 135deg untuk persegi, sekitar 105deg untuk
+ * tombol lebar. Atur dengan --grad-angle.
+ */
+@utility grad-brand {
+  background-image: linear-gradient(
+    var(--grad-angle, 135deg),
+    var(--color-brand-dark),
+    var(--color-brand-mid) 50%,
+    var(--color-brand-light)
+  );
+}
+@utility grad-brand-vertical {
+  background-image: linear-gradient(
+    var(--color-brand-dark),
+    var(--color-brand-mid) 82%,
+    var(--color-brand-light)
+  );
+}
+@utility grad-brand-subtle {
+  background-image: linear-gradient(
+    var(--grad-angle, 135deg),
+    var(--color-forest),
+    var(--color-leaf)
+  );
+}
+@utility grad-danger {
+  background-image: linear-gradient(
+    var(--grad-angle, 135deg),
+    var(--color-danger-dark),
+    var(--color-danger-light)
+  );
+}
+/* Ujung terangnya di luar bidang, untuk teks putih yang sampai ke sisi kanan. */
+@utility grad-danger-under-text {
+  background-image: linear-gradient(
+    var(--grad-angle, 105deg),
+    var(--color-danger-dark),
+    var(--color-danger-light) 125%
+  );
+}
+@utility grad-fresh {
+  background-image: linear-gradient(
+    var(--grad-angle, 105deg),
+    var(--color-fresh-light),
+    var(--color-fresh)
+  );
 }
 
 html {
@@ -19,7 +106,7 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-background);
   color: var(--color-ink);
 }
 
