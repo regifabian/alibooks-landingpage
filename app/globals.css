@@ -117,10 +117,10 @@ body {
 .nav-label::after {
   content: "";
   position: absolute;
-  inset: auto 0 -6px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--color-brand);
+  inset: auto 0 -7px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-forest), var(--color-leaf));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;
@@ -129,38 +129,219 @@ body {
   transform: none;
 }
 
-/* Tombol: mengecil saat ditekan + ripple (PressRipple). Ada di layer components
-   supaya class Tailwind di tombolnya tetap menang. Memakai `scale`, bukan
-   `transform`, supaya tidak bentrok dengan transform lain. */
+/*
+ * Efek tekan, sama dengan Pressable di app Flutter (pressable.dart).
+ * `data-pressed` dipasang oleh PressEffect. Memakai `scale` dan `translate`,
+ * bukan `transform`, supaya tidak bentrok dengan transform lain.
+ */
 @layer components {
-  .btn-press {
-    position: relative;
-    overflow: hidden;
+  .press {
+    --press-scale: 0.95;
     -webkit-tap-highlight-color: transparent;
+    /* Saat dilepas: skala memantul (easeOutBack), warna kembali. */
     transition:
-      color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-      background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-      border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-      scale 0.12s ease-out;
+      scale 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      translate 0.16s ease-out,
+      box-shadow 0.16s ease-out,
+      color 0.16s ease-out;
   }
-  .btn-press:active {
-    scale: 0.96;
+  .press[data-pressed] {
+    scale: var(--press-scale);
+    transition:
+      scale 0.09s cubic-bezier(0.215, 0.61, 0.355, 1),
+      translate 0.09s ease-out,
+      box-shadow 0.09s ease-out,
+      color 0.09s ease-out;
   }
-  .btn-press:focus-visible {
+  .press:focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 3px;
   }
-  .btn-press::after {
+  .on-dark .press:focus-visible {
+    outline-color: var(--color-fresh-light);
+  }
+
+  /*
+   * Tombol. Keadaan ditekan adalah lapisan ::before yang muncul di atas latar
+   * normal, karena gradasi tidak bisa dianimasikan ke warna polos.
+   */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .btn::before {
     content: "";
     position: absolute;
-    left: var(--ripple-x, 50%);
-    top: var(--ripple-y, 50%);
-    width: var(--ripple-size, 0);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: currentColor;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.16s ease-out;
+  }
+  .btn[data-pressed]::before {
+    opacity: 1;
+    transition-duration: 0.09s;
+  }
+  .btn-sm {
+    min-height: 40px;
+    padding: 8px 20px;
+  }
+
+  .btn-primary {
+    --grad-angle: 105deg;
+    background-image: linear-gradient(
+      var(--grad-angle),
+      var(--color-forest),
+      var(--color-leaf)
+    );
+    color: white;
+  }
+  .btn-primary::before {
+    background: white;
+    box-shadow: inset 0 0 0 1.5px var(--color-forest);
+  }
+  .btn-primary[data-pressed] {
+    color: var(--color-forest);
+  }
+
+  .btn-mint {
+    background: var(--color-mint);
+    color: var(--color-forest);
+  }
+  .btn-mint::before {
+    background: var(--color-forest);
+  }
+  .btn-mint[data-pressed] {
+    color: var(--color-mint);
+  }
+
+  .btn-outline {
+    background: white;
+    box-shadow: inset 0 0 0 1.4px rgb(125 184 138 / 0.6);
+    color: var(--color-ink);
+  }
+  .btn-outline::before {
+    background: var(--color-forest);
+  }
+  .btn-outline[data-pressed] {
+    color: white;
+  }
+
+  /* Dua tombol untuk panel bergradasi gelap, sama dengan panel auth di app. */
+  .btn-fresh {
+    background-image: linear-gradient(
+      105deg,
+      var(--color-fresh-light),
+      var(--color-fresh)
+    );
+    box-shadow:
+      inset 0 0 0 1px rgb(184 235 201 / 0.6),
+      var(--shadow-fresh);
+    color: var(--color-forest);
+    font-weight: 700;
+  }
+  .btn-fresh::before {
+    background: var(--color-forest);
+    box-shadow: inset 0 0 0 1px rgb(184 235 201 / 0.6);
+  }
+  .btn-fresh[data-pressed] {
+    color: var(--color-fresh-light);
+  }
+  .btn-outline-dark {
+    background: rgb(255 255 255 / 0.08);
+    box-shadow: inset 0 0 0 1.5px var(--color-fresh-light);
+    color: white;
+    font-weight: 700;
+  }
+  .btn-outline-dark::before {
+    background: white;
+  }
+  .btn-outline-dark[data-pressed] {
+    color: var(--color-forest);
+  }
+
+  /* Tombol ikon bulat tanpa latar. */
+  .btn-icon {
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    color: var(--color-forest);
+  }
+  .btn-icon::before {
+    background: var(--color-forest);
+  }
+  .btn-icon[data-pressed] {
+    color: white;
+  }
+
+  @media (hover: hover) {
+    .btn:not(.btn-icon):hover:not([data-pressed]) {
+      translate: 0 -1px;
+    }
+    .btn-primary:hover,
+    .btn-mint:hover {
+      box-shadow: 0 10px 22px -10px rgb(20 52 31 / 0.4);
+    }
+    .btn-outline:hover {
+      box-shadow:
+        inset 0 0 0 1.4px var(--color-moss),
+        0 10px 22px -12px rgb(20 52 31 / 0.3);
+    }
+    .btn-fresh:hover {
+      box-shadow:
+        inset 0 0 0 1px rgb(184 235 201 / 0.6),
+        0 10px 22px -8px rgb(79 180 119 / 0.55);
+    }
+  }
+
+  .card {
+    border-radius: var(--radius-card);
+    background: white;
+    box-shadow: var(--shadow-soft);
+  }
+  /* Card yang bisa diklik: warnanya tetap, hanya dilapisi mint tipis. */
+  .card-press {
+    --press-scale: 0.97;
+    position: relative;
+  }
+  .card-press::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgb(221 239 226 / 0.35);
+    /* Multiply: bidang putih menjadi mint, teksnya tetap gelap. */
+    mix-blend-mode: multiply;
     opacity: 0;
     pointer-events: none;
+    transition: opacity 0.16s ease-out;
+  }
+  .card-press[data-pressed]::after {
+    opacity: 1;
+    transition-duration: 0.09s;
+  }
+
+  .label-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: var(--color-mint);
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-forest);
   }
 }
 
@@ -334,7 +515,11 @@ body {
   .nav-label::after {
     transition: none;
   }
-  .btn-press:active {
+  /* Tanpa skala, hanya warna (sama dengan disableAnimations di app). */
+  .press[data-pressed] {
     scale: none;
+  }
+  .btn:hover {
+    translate: none !important;
   }
 }

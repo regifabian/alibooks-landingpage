@@ -4,7 +4,8 @@ import Reveal from "@/components/Reveal";
 import AppPrototype from "@/components/AppPrototype";
 import MobileNav from "@/components/MobileNav";
 import NavLinks from "@/components/NavLinks";
-import PressRipple from "@/components/PressRipple";
+import PressEffect from "@/components/PressEffect";
+import SiteHeader from "@/components/SiteHeader";
 import {
   CartScreen,
   CatalogScreen,
@@ -153,14 +154,10 @@ function DownloadButton({
   variant?: "dark" | "light";
   className?: string;
 }) {
-  const styles =
-    variant === "dark"
-      ? "bg-brand text-white hover:bg-leaf"
-      : "bg-fresh-light text-brand-dark hover:bg-white focus-visible:outline-fresh-light";
   return (
     <a
       href={site.apkUrl}
-      className={`btn-press inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold ${styles} ${className}`}
+      className={`press btn ${variant === "dark" ? "btn-primary" : "btn-fresh"} ${className}`}
     >
       <DownloadIcon size={18} />
       Download untuk Android
@@ -179,10 +176,8 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-semibold uppercase tracking-widest text-leaf">
-        {eyebrow}
-      </p>
-      <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+      <p className="label-pill">{eyebrow}</p>
+      <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
         {title}
       </h2>
       {text && <p className="mt-4 leading-relaxed text-muted">{text}</p>}
@@ -194,7 +189,7 @@ export default function Home() {
   return (
     <>
       {/* ───────────── Navbar ───────────── */}
-      <header className="sticky top-0 z-40 border-b border-black/5 bg-background/80 backdrop-blur-md">
+      <SiteHeader>
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
           <a href="#" className="flex items-center gap-2">
             <Image src="/logo.webp" alt="" width={34} height={34} preload />
@@ -204,7 +199,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <a
               href="#download"
-              className="btn-press rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-leaf"
+              className="press btn btn-sm btn-primary"
             >
               Download
             </a>
@@ -213,7 +208,7 @@ export default function Home() {
             </MobileNav>
           </div>
         </nav>
-      </header>
+      </SiteHeader>
 
       <main className="flex-1">
         {/* ───────────── Hero ───────────── */}
@@ -240,7 +235,7 @@ export default function Home() {
                 <DownloadButton />
                 <a
                   href="#fitur"
-                  className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-brand/20 bg-white px-6 py-3.5 text-sm font-semibold text-brand hover:border-brand/40"
+                  className="press btn btn-outline"
                 >
                   Lihat fitur
                   <ArrowRightIcon size={16} />
@@ -301,7 +296,7 @@ export default function Home() {
             <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {FEATURES.map((f, i) => (
                 <Reveal key={f.title} delay={(i % 4) * 80}>
-                  <div className="h-full rounded-2xl border border-black/5 bg-white p-6 transition-shadow hover:shadow-lg hover:shadow-brand/5">
+                  <div className="card h-full p-6">
                     <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand/8 text-brand">
                       {f.icon}
                     </div>
@@ -326,7 +321,7 @@ export default function Home() {
             <ol className="mt-14 grid gap-6 md:grid-cols-4">
               {STEPS.map((s, i) => (
                 <Reveal key={s.title} delay={i * 100}>
-                  <li className="relative h-full rounded-2xl bg-white p-6">
+                  <li className="card h-full p-6">
                     <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-sm font-bold text-white">
                       {i + 1}
                     </span>
@@ -371,10 +366,8 @@ export default function Home() {
         <section id="coba" className="scroll-mt-20 bg-surface-soft py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
             <Reveal>
-              <p className="text-sm font-semibold uppercase tracking-widest text-leaf">
-                Coba langsung
-              </p>
-              <h2 className="font-display mt-3 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
+              <p className="label-pill">Coba langsung</p>
+              <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
                 Rasakan alurnya sebelum mengunduh
               </h2>
               <p className="mt-4 max-w-xl leading-relaxed text-muted">
@@ -405,7 +398,7 @@ export default function Home() {
         {/* ───────────── Download CTA ───────────── */}
         <section id="download" className="scroll-mt-20 px-5 pb-24">
           <Reveal>
-            <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-brand px-6 py-16 text-white sm:px-14">
+            <div className="relative mx-auto max-w-6xl overflow-hidden on-dark rounded-[2.5rem] bg-brand px-6 py-16 text-white sm:px-14">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-fresh-light/15 blur-3xl"
@@ -425,7 +418,7 @@ export default function Home() {
                       href={site.releasesUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white/10 focus-visible:outline-fresh-light"
+                      className="press btn btn-outline-dark"
                     >
                       <GithubIcon size={18} />
                       Lihat di GitHub
@@ -467,14 +460,14 @@ export default function Home() {
             <div className="mt-12 space-y-3">
               {FAQS.map((f) => (
                 <Reveal key={f.q}>
-                  <details className="group rounded-2xl border border-black/5 bg-white px-6 py-5 open:shadow-sm">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  <details className="press card card-press group">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-card px-6 py-5 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                       {f.q}
                       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-mint text-brand transition-transform group-open:rotate-45">
                         +
                       </span>
                     </summary>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">{f.a}</p>
+                    <p className="press-none px-6 pb-5 text-sm leading-relaxed text-muted">{f.a}</p>
                   </details>
                 </Reveal>
               ))}
@@ -511,7 +504,7 @@ export default function Home() {
           <p className="text-xs text-muted">© {site.year} {site.name}</p>
         </div>
       </footer>
-      <PressRipple />
+      <PressEffect />
     </>
   );
 }

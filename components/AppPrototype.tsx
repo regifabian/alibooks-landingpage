@@ -1650,7 +1650,7 @@ export default function AppPrototype() {
       <PrototypePhone key={session} start={inView} />
       <button
         onClick={() => setSession((s) => s + 1)}
-        className="btn-press inline-flex cursor-pointer items-center gap-2 rounded-full border border-brand/20 bg-white px-4 py-2 text-xs font-semibold text-brand hover:border-brand/40"
+        className="press btn btn-sm btn-mint"
       >
         ↺ Ulangi dari awal
       </button>

@@ -85,7 +85,7 @@ export default function MobileNav({
         aria-expanded={open}
         aria-controls="menu-hp"
         aria-label={open ? "Tutup menu" : "Buka menu"}
-        className="btn-press -mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-brand hover:bg-brand/5"
+        className="press btn btn-icon -mr-2.5"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
@@ -102,13 +102,13 @@ export default function MobileNav({
       <div
         id="menu-hp"
         onClick={onPanelClick}
-        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain rounded-b-3xl bg-background px-5 pb-6 pt-3 shadow-xl shadow-brand-dark/10 ${fade} ${
+        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain rounded-b-panel bg-white px-5 pb-6 pt-3 shadow-soft ${fade} ${
           open ? "" : "invisible -translate-y-3 opacity-0"
         }`}
       >
         <ul>
           {links.map((l) => (
-            <li key={l.href} className="border-b border-black/5">
+            <li key={l.href}>
               <a
                 href={l.href}
                 aria-current={l.href === `#${active}` ? "true" : undefined}
