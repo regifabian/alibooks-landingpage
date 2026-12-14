@@ -110,6 +110,12 @@ const STEPS = [
   },
 ];
 
+const SCREENS = [
+  { screen: <CatalogScreen />, label: "Katalog", text: "Cari & saring buku" },
+  { screen: <CartScreen />, label: "Keranjang", text: "Atur jumlah & checkout" },
+  { screen: <ProfileScreen />, label: "Profil", text: "Kelola akun & alamat" },
+];
+
 const TRY_STEPS = [
   {
     title: "Masuk ke akun",
@@ -148,7 +154,7 @@ const FAQS = [
   },
   {
     q: "Apakah pesanan bisa dibatalkan?",
-    a: "Bisa. Selama status pesanan masih Diproses, kamu dapat membatalkannya dari menu Riwayat Transaksi.",
+    a: "Bisa. Selama status pesanan masih Menunggu Pembayaran, kamu dapat membatalkannya dari menu Riwayat Transaksi.",
   },
   {
     q: "Kenapa saya diminta menambahkan alamat dulu?",
@@ -270,7 +276,7 @@ export default function Home() {
               >
                 <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-mint/35 blur-3xl" />
               </div>
-              <PhoneFrame className="animate-float relative">
+              <PhoneFrame label="Layar Beranda di app Ali Books" className="animate-float [--phone-scale:0.67]">
                 <HomeScreen />
               </PhoneFrame>
             </Reveal>
@@ -367,21 +373,36 @@ export default function Home() {
                 text="Desain yang tenang dengan nuansa hijau membuat setiap halaman nyaman dilihat, dari katalog sampai profil."
               />
             </Reveal>
-            <div className="mt-16 flex flex-wrap justify-center gap-10 lg:flex-nowrap lg:gap-8">
-              {[
-                { screen: <CatalogScreen />, label: "Katalog", text: "Cari & saring buku" },
-                { screen: <CartScreen />, label: "Keranjang", text: "Atur jumlah & checkout" },
-                { screen: <ProfileScreen />, label: "Profil", text: "Kelola akun & alamat" },
-              ].map((s, i) => (
-                <Reveal key={s.label} delay={i * 120} className={i === 1 ? "lg:-mt-6" : "lg:mt-6"}>
-                  <PhoneFrame>{s.screen}</PhoneFrame>
-                  <div className="mt-5 text-center">
-                    <p className="font-semibold text-brand">{s.label}</p>
-                    <p className="text-sm text-muted">{s.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal className="relative mt-10 md:mt-14">
+              <div
+                aria-hidden="true"
+                className="absolute left-1/2 top-[45%] aspect-square w-[min(640px,130%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,var(--color-fresh-light),transparent)] opacity-60"
+              />
+              {/* Di HP digeser satu per satu, mulai md berjajar. */}
+              <div className="no-scrollbar relative -mx-5 flex snap-x snap-mandatory items-center overflow-x-auto py-6 md:mx-0 md:justify-center md:gap-4 md:overflow-visible lg:gap-12">
+                {SCREENS.map((s, i) => (
+                  <figure
+                    key={s.label}
+                    className="flex w-[82%] shrink-0 snap-center flex-col items-center first:ml-[9%] last:mr-[9%] md:w-auto md:first:ml-0 md:last:mr-0"
+                  >
+                    <PhoneFrame
+                      label={`Layar ${s.label} di app Ali Books`}
+                      className={
+                        i === 1
+                          ? "[--phone-scale:0.7] md:[--phone-scale:0.66] lg:[--phone-scale:0.78]"
+                          : "[--phone-scale:0.7] md:[--phone-scale:0.56] lg:[--phone-scale:0.66]"
+                      }
+                    >
+                      {s.screen}
+                    </PhoneFrame>
+                    <figcaption className="mt-7 text-center">
+                      <p className="font-display text-lg font-bold text-brand">{s.label}</p>
+                      <p className="text-sm text-muted">{s.text}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </section>
 

@@ -1,17 +1,18 @@
 import Image from "next/image";
+import { SAMPLE_BOOKS as B, rupiah } from "./books";
 import { HeartIcon } from "./icons";
 
 /*
  * Cuplikan UI app untuk dua card besar di section Fitur. Hanya gambar, jadi
- * disembunyikan dari pembaca layar. Judul dan harga dari dummyBooks di app.
+ * disembunyikan dari pembaca layar.
  */
 
 const SHELF = [
-  { title: "Atomic Habits", author: "James Clear", price: "Rp 108.000", cover: "atomic-habits" },
-  { title: "Filosofi Teras", author: "Henry Manampiring", price: "Rp 95.000", cover: "filosofi-teras" },
-  { title: "Psychology of Money", author: "Morgan Housel", price: "Rp 115.000", cover: "psychology-of-money" },
-  { title: "Berani Tidak Disukai", author: "Ichiro Kishimi", price: "Rp 99.000", cover: "berani-tidak-disukai" },
-  { title: "Bicara Ada Seninya", author: "Larry King", price: "Rp 85.000", cover: "bicara-ada-seninya" },
+  B.atomicHabits,
+  B.filosofiTeras,
+  B.psychologyOfMoney,
+  B.beraniTidakDisukai,
+  B.bicaraSeni,
 ];
 
 /** Rak buku seperti di Beranda app. Sengaja terpotong di sisi kanan. */
@@ -25,7 +26,7 @@ export function ShelfPreview() {
         <div key={b.cover} className="w-[136px] shrink-0 rounded-card bg-white p-2.5 shadow-soft">
           <div className="relative">
             <Image
-              src={`/covers/${b.cover}.webp`}
+              src={b.cover}
               alt=""
               width={116}
               height={174}
@@ -41,7 +42,7 @@ export function ShelfPreview() {
           </div>
           <p className="mt-3 truncate text-[13px] font-bold text-ink">{b.title}</p>
           <p className="truncate text-[11px] text-muted">{b.author}</p>
-          <p className="font-display mt-1 text-sm font-bold text-forest">{b.price}</p>
+          <p className="font-display mt-1 text-sm font-bold text-forest">{rupiah(b.price)}</p>
         </div>
       ))}
     </div>
