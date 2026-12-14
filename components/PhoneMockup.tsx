@@ -1,14 +1,16 @@
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
-import { SAMPLE_BOOKS as B, rupiah, type SampleBook } from "./books";
+import type { ReactNode } from "react";
+import { DELIVERY_FEE, SAMPLE_BOOKS as B, rupiah, type SampleBook } from "./books";
 import {
   ArrowRightIcon,
+  BookIcon,
   CartIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   CloseIcon,
   HeartIcon,
   HelpIcon,
+  HomeIcon,
   InfoIcon,
   LogoutIcon,
   MinusIcon,
@@ -19,44 +21,30 @@ import {
   SearchIcon,
   UserIcon,
 } from "./icons";
+import PhoneShell from "./PhoneShell";
 
 /*
  * Mockup layar app Ali Books yang digambar dengan HTML/CSS (bukan screenshot),
  * jadi tetap tajam di semua ukuran dan tidak menampilkan data akun asli.
  *
- * Isi layar ditulis dengan ukuran asli di app (lebar 372 px), lalu PhoneFrame
+ * Isi layar ditulis dengan ukuran asli di app (lebar 372 px), lalu PhoneShell
  * mengecilkannya. Jadi nilai di sini bisa dibandingkan langsung dengan Flutter.
  */
 
-const FRAME_WIDTH = 388;
-const FRAME_HEIGHT = 820;
-
-/** Bingkai HP. Ukurannya diatur dengan variabel CSS `--phone-scale`. */
+/** Bingkai HP untuk gambar statis. Ukurannya diatur dengan `--phone-scale`. */
 export function PhoneFrame({
   children,
   label,
-  className = "[--phone-scale:0.67]",
+  className = "",
 }: {
   children: ReactNode;
   /** Keterangan gambar untuk pembaca layar. */
   label: string;
   className?: string;
 }) {
-  const size: CSSProperties = {
-    width: `calc(${FRAME_WIDTH}px * var(--phone-scale))`,
-    height: `calc(${FRAME_HEIGHT}px * var(--phone-scale))`,
-  };
   return (
-    <div role="img" aria-label={label} className={`relative shrink-0 ${className}`} style={size}>
-      <div
-        className="absolute left-0 top-0 origin-top-left rounded-[52px] bg-ink p-2 shadow-[0_44px_80px_-32px_rgb(20_52_31/0.5)]"
-        style={{ width: FRAME_WIDTH, height: FRAME_HEIGHT, transform: "scale(var(--phone-scale))" }}
-      >
-        <div className="relative flex h-full flex-col overflow-hidden rounded-[44px] bg-background text-left text-ink">
-          {children}
-          <div className="absolute left-1/2 top-3 h-4 w-4 -translate-x-1/2 rounded-full bg-ink" />
-        </div>
-      </div>
+    <div role="img" aria-label={label} className={`shrink-0 ${className}`}>
+      <PhoneShell>{children}</PhoneShell>
     </div>
   );
 }
@@ -93,26 +81,11 @@ function NavBar({ active }: { active: (typeof NAV_ITEMS)[number]["key"] }) {
 }
 
 function NavGlyph({ k, active = false }: { k: string; active?: boolean }) {
-  const fill = active ? "currentColor" : "none";
-  if (k === "wishlist") return <HeartIcon size={22} fill={fill} />;
-  if (k === "profile") return <UserIcon size={22} fill={fill} />;
-  return (
-    <svg
-      width={22}
-      height={22}
-      viewBox="0 0 24 24"
-      fill={fill}
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinejoin="round"
-    >
-      {k === "home" ? (
-        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
-      ) : (
-        <path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" />
-      )}
-    </svg>
-  );
+  const props = { size: 22, fill: active ? "currentColor" : "none" };
+  if (k === "home") return <HomeIcon {...props} />;
+  if (k === "catalog") return <BookIcon {...props} />;
+  if (k === "wishlist") return <HeartIcon {...props} />;
+  return <UserIcon {...props} />;
 }
 
 function TabHeader({ title, subtitle }: { title: string; subtitle?: string }) {
@@ -184,7 +157,7 @@ export function HomeScreen() {
           <br />
           Setiap Hari
         </p>
-        <span className="mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-forest">
+        <span className="mt-4 inline-flex h-12 items-center gap-2 rounded-full bg-mint px-5 text-sm font-semibold text-forest">
           View Book <ArrowRightIcon size={18} />
         </span>
         <Image
@@ -259,7 +232,6 @@ const CART = [
   { book: B.psychologyOfMoney, qty: 1 },
   { book: B.bicaraSeni, qty: 2 },
 ];
-const DELIVERY_FEE = 12000;
 
 /** Layar Keranjang (cart_screen.dart). */
 export function CartScreen() {

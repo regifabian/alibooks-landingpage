@@ -32,6 +32,14 @@
 
   --color-status-pending: #1d4ed8;
   --color-status-pending-soft: #dbeafe;
+  --color-status-processing: #b45309;
+  --color-status-processing-soft: #fef3c7;
+  --color-status-completed: #15803d;
+  --color-status-completed-soft: #dcfce7;
+  --color-status-cancelled: #b42318;
+  --color-status-cancelled-soft: #fee2e2;
+  --color-status-expired: #4b5563;
+  --color-status-expired-soft: #e5e7eb;
 
   --shadow-soft: 0 8px 24px -12px rgb(20 52 31 / 0.18);
   --shadow-subtle: 0 4px 16px -8px rgb(20 52 31 / 0.12);
@@ -298,6 +306,74 @@ body {
     color: var(--color-forest);
   }
 
+  /*
+   * Varian tambahan untuk prototype, sama dengan AppButton, ChoicePill, dan
+   * CircleIconButton di app.
+   */
+  .btn-white {
+    background: white;
+    color: var(--btn-fg, var(--color-forest));
+  }
+  .btn-white::before {
+    background: var(--color-forest);
+  }
+  .btn-white[data-pressed] {
+    color: var(--btn-press-fg, white);
+  }
+  .btn-on-dark {
+    background: var(--color-mint);
+    color: var(--color-forest);
+  }
+  .btn-on-dark::before {
+    background: white;
+  }
+  .btn-on-dark-outline {
+    box-shadow: inset 0 0 0 1.4px rgb(255 255 255 / 0.8);
+    color: white;
+  }
+  .btn-on-dark-outline::before {
+    background: white;
+  }
+  .btn-on-dark-outline[data-pressed] {
+    color: var(--color-forest);
+  }
+  .btn-danger {
+    background-image: linear-gradient(
+      105deg,
+      var(--color-danger-dark),
+      var(--color-danger-light) 125%
+    );
+    color: white;
+  }
+  .btn-danger::before {
+    background: white;
+    box-shadow: inset 0 0 0 1.5px var(--color-danger-text);
+  }
+  .btn-danger[data-pressed] {
+    color: var(--color-danger-text);
+  }
+  .btn-danger-soft {
+    background: var(--color-danger-soft);
+    color: var(--color-danger-text);
+  }
+  .btn-danger-soft::before {
+    background: var(--color-danger-text);
+  }
+  .btn-danger-soft[data-pressed] {
+    color: white;
+  }
+
+  /* Link teks: mengecil dan memudar. */
+  .press-link {
+    cursor: pointer;
+    transition:
+      scale 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      opacity 0.16s ease-out;
+  }
+  .press-link[data-pressed] {
+    opacity: 0.6;
+  }
+
   /* Tombol ikon bulat tanpa latar. */
   .btn-icon {
     width: 44px;
@@ -313,19 +389,20 @@ body {
   }
 
   @media (hover: hover) {
-    .btn:not(.btn-icon):hover:not([data-pressed]) {
+    /* Di dalam prototype tidak ada hover, sama seperti di HP. */
+    .btn:not(.btn-icon, .proto *):hover:not([data-pressed]) {
       translate: 0 -1px;
     }
-    .btn-primary:hover,
-    .btn-mint:hover {
+    .btn-primary:not(.proto *):hover,
+    .btn-mint:not(.proto *):hover {
       box-shadow: 0 10px 22px -10px rgb(20 52 31 / 0.4);
     }
-    .btn-outline:hover {
+    .btn-outline:not(.proto *):hover {
       box-shadow:
         inset 0 0 0 1.4px var(--color-moss),
         0 10px 22px -12px rgb(20 52 31 / 0.3);
     }
-    .btn-fresh:hover {
+    .btn-fresh:not(.proto *):hover {
       box-shadow:
         inset 0 0 0 1px rgb(184 235 201 / 0.6),
         0 10px 22px -8px rgb(79 180 119 / 0.55);
@@ -353,6 +430,11 @@ body {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.16s ease-out;
+  }
+  /* Di atas card merah: lapisan putih. */
+  .card-press-danger::after {
+    background: rgb(255 255 255 / 0.15);
+    mix-blend-mode: normal;
   }
   .card-press[data-pressed]::after {
     opacity: 1;
@@ -440,7 +522,7 @@ body {
 }
 @keyframes proto-pop {
   from {
-    transform: scale(0.9);
+    transform: scale(0.94);
     opacity: 0;
   }
 }
@@ -449,8 +531,8 @@ body {
     transform: translateY(12px);
     opacity: 0;
   }
-  10%,
-  85% {
+  7%,
+  92% {
     transform: none;
     opacity: 1;
   }
@@ -514,13 +596,22 @@ body {
   animation: proto-nav-in 0.55s cubic-bezier(0.215, 0.61, 0.355, 1) 0.25s both;
 }
 .proto-pop {
-  animation: proto-pop 0.2s ease-out;
+  animation: proto-pop 0.22s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.proto-scrim {
+  animation: proto-fade 0.22s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
 .proto-toast {
-  animation: proto-toast 2.4s ease forwards;
+  animation: proto-toast 3s ease forwards;
 }
 .proto-expand {
   animation: proto-expand 0.35s ease;
+}
+/* Edit profil: panel hijau turun sampai memenuhi layar. */
+.proto-panel {
+  transition:
+    height 0.55s cubic-bezier(0.645, 0.045, 0.355, 1),
+    border-radius 0.55s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
