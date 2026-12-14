@@ -23,6 +23,60 @@ body {
   color: var(--color-ink);
 }
 
+/* Garis bawah link navbar; tampil saat link-nya ber-aria-current (useActiveSection). */
+.nav-label {
+  position: relative;
+}
+.nav-label::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+[aria-current] > .nav-label::after {
+  transform: none;
+}
+
+/* Tombol: mengecil saat ditekan + ripple (PressRipple). Ada di layer components
+   supaya class Tailwind di tombolnya tetap menang. Memakai `scale`, bukan
+   `transform`, supaya tidak bentrok dengan transform lain. */
+@layer components {
+  .btn-press {
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+      scale 0.12s ease-out;
+  }
+  .btn-press:active {
+    scale: 0.96;
+  }
+  .btn-press:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .btn-press::after {
+    content: "";
+    position: absolute;
+    left: var(--ripple-x, 50%);
+    top: var(--ripple-y, 50%);
+    width: var(--ripple-size, 0);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 /* Animasi muncul saat di-scroll (dipakai komponen Reveal). */
 .reveal {
   opacity: 0;
@@ -189,5 +243,11 @@ body {
   }
   .animate-float {
     animation: none;
+  }
+  .nav-label::after {
+    transition: none;
+  }
+  .btn-press:active {
+    scale: none;
   }
 }

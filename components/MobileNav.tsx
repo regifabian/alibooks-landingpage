@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { CloseIcon, MenuIcon } from "@/components/icons";
+import { useActiveSection } from "@/components/useActiveSection";
 
 /**
  * Menu navigasi untuk layar kecil (di bawah `md`). Panelnya menempel di bawah
@@ -16,6 +17,7 @@ export default function MobileNav({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -83,7 +85,7 @@ export default function MobileNav({
         aria-expanded={open}
         aria-controls="menu-hp"
         aria-label={open ? "Tutup menu" : "Buka menu"}
-        className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-brand transition-colors hover:bg-brand/5"
+        className="btn-press -mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-brand hover:bg-brand/5"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
@@ -109,9 +111,10 @@ export default function MobileNav({
             <li key={l.href} className="border-b border-black/5">
               <a
                 href={l.href}
+                aria-current={l.href === `#${active}` ? "true" : undefined}
                 className="flex min-h-12 items-center font-medium text-brand transition-colors hover:text-brand-soft"
               >
-                {l.label}
+                <span className="nav-label">{l.label}</span>
               </a>
             </li>
           ))}

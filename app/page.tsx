@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import AppPrototype from "@/components/AppPrototype";
 import MobileNav from "@/components/MobileNav";
+import NavLinks from "@/components/NavLinks";
+import PressRipple from "@/components/PressRipple";
 import {
   CartScreen,
   CatalogScreen,
@@ -154,11 +156,11 @@ function DownloadButton({
   const styles =
     variant === "dark"
       ? "bg-brand text-white hover:bg-brand-soft"
-      : "bg-accent text-brand-dark hover:bg-white";
+      : "bg-accent text-brand-dark hover:bg-white focus-visible:outline-accent";
   return (
     <a
       href={site.apkUrl}
-      className={`inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${styles} ${className}`}
+      className={`btn-press inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold ${styles} ${className}`}
     >
       <DownloadIcon size={18} />
       Download untuk Android
@@ -198,17 +200,11 @@ export default function Home() {
             <Image src="/logo.webp" alt="" width={34} height={34} preload />
             <span className="text-lg font-bold text-brand">{site.name}</span>
           </a>
-          <div className="hidden items-center gap-8 text-sm font-medium text-ink/70 md:flex">
-            {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="transition-colors hover:text-brand">
-                {l.label}
-              </a>
-            ))}
-          </div>
+          <NavLinks links={NAV_LINKS} />
           <div className="flex items-center gap-2">
             <a
               href="#download"
-              className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-soft"
+              className="btn-press rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-soft"
             >
               Download
             </a>
@@ -244,7 +240,7 @@ export default function Home() {
                 <DownloadButton />
                 <a
                   href="#fitur"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-brand/20 bg-white px-6 py-3.5 text-sm font-semibold text-brand transition-colors hover:border-brand/40"
+                  className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-brand/20 bg-white px-6 py-3.5 text-sm font-semibold text-brand hover:border-brand/40"
                 >
                   Lihat fitur
                   <ArrowRightIcon size={16} />
@@ -429,7 +425,7 @@ export default function Home() {
                       href={site.releasesUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-white/10"
+                      className="btn-press inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold hover:bg-white/10 focus-visible:outline-accent"
                     >
                       <GithubIcon size={18} />
                       Lihat di GitHub
@@ -515,6 +511,7 @@ export default function Home() {
           <p className="text-xs text-muted">© {site.year} {site.name}</p>
         </div>
       </footer>
+      <PressRipple />
     </>
   );
 }
