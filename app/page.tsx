@@ -407,9 +407,8 @@ export default function Home() {
         </section>
 
         {/* ───────────── Interactive prototype ───────────── */}
-        {/* Di layar lebar teksnya di tengah HP, jadi labelnya lebih jauh dari tepi atas section. */}
-        <section id="coba" className="anchor [--anchor-inset:6rem] min-[880px]:[--anchor-inset:9.875rem] min-[1100px]:[--anchor-inset:12.5rem] bg-background py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
+        <section id="coba" className="anchor [--anchor-inset:6rem] bg-background py-24">
+          <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
             <Reveal>
               <p className="label-pill">Coba langsung</p>
               <h2 className="font-display mt-4 text-3xl font-bold tracking-tight text-brand sm:text-4xl">
