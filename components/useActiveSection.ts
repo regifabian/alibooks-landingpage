@@ -22,7 +22,8 @@ export function useActiveSection() {
       setActive(current?.id ?? "");
     };
 
-    // Area pantau: dari bawah navbar (64px) sampai 40% tinggi layar.
+    // Area pantau: dari bawah navbar sampai 40% tinggi layar.
+    const navHeight = document.querySelector("body > header")?.clientHeight ?? 0;
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -31,7 +32,7 @@ export function useActiveSection() {
         }
         update();
       },
-      { rootMargin: "-64px 0px -60% 0px" },
+      { rootMargin: `-${navHeight}px 0px -60% 0px` },
     );
     sections.forEach((s) => sectionObserver.observe(s));
 

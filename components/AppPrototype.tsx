@@ -1646,7 +1646,7 @@ export default function AppPrototype() {
   }, []);
 
   return (
-    <div ref={ref} className="flex flex-col items-center gap-4">
+    <div ref={ref} className="isolate flex flex-col items-center gap-4">
       <PrototypePhone key={session} start={inView} />
       <button
         onClick={() => setSession((s) => s + 1)}

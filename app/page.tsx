@@ -205,7 +205,7 @@ export default function Home() {
     <>
       {/* ───────────── Navbar ───────────── */}
       <SiteHeader>
-        <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+        <nav className="mx-auto flex h-(--nav-h) max-w-6xl items-center justify-between px-5">
           <a href="#" className="flex items-center gap-2">
             <Image src="/logo.webp" alt="" width={34} height={34} preload />
             <span className="font-display text-lg font-bold text-brand">{site.name}</span>
@@ -301,7 +301,7 @@ export default function Home() {
         </section>
 
         {/* ───────────── Features ───────────── */}
-        <section id="fitur" className="scroll-mt-20 py-24">
+        <section id="fitur" className="anchor [--anchor-inset:6rem] py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
               <SectionHeading
@@ -339,7 +339,7 @@ export default function Home() {
         </section>
 
         {/* ───────────── How it works ───────────── */}
-        <section id="cara-kerja" className="scroll-mt-20 bg-surface-soft py-24">
+        <section id="cara-kerja" className="anchor [--anchor-inset:6rem] bg-surface-soft py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
               <SectionHeading
@@ -364,7 +364,7 @@ export default function Home() {
         </section>
 
         {/* ───────────── Screens showcase ───────────── */}
-        <section id="tampilan" className="scroll-mt-20 overflow-hidden py-24">
+        <section id="tampilan" className="anchor [--anchor-inset:6rem] overflow-hidden py-24">
           <div className="mx-auto max-w-6xl px-5">
             <Reveal>
               <SectionHeading
@@ -407,7 +407,8 @@ export default function Home() {
         </section>
 
         {/* ───────────── Interactive prototype ───────────── */}
-        <section id="coba" className="scroll-mt-20 bg-background py-24">
+        {/* Di layar lebar teksnya di tengah HP, jadi labelnya lebih jauh dari tepi atas section. */}
+        <section id="coba" className="anchor [--anchor-inset:6rem] min-[880px]:[--anchor-inset:9.375rem] min-[1100px]:[--anchor-inset:12rem] bg-background py-24">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[1fr_auto] md:gap-16">
             <Reveal>
               <p className="label-pill">Coba langsung</p>
@@ -440,7 +441,7 @@ export default function Home() {
         </section>
 
         {/* ───────────── Download CTA ───────────── */}
-        <section id="download" className="scroll-mt-20 px-5 pb-24">
+        <section id="download" className="anchor px-5 pb-24">
           <Reveal>
             <div className="relative mx-auto max-w-278 on-dark grad-brand overflow-hidden rounded-section px-6 py-14 text-white shadow-cover sm:px-14 sm:py-16">
               <div
@@ -496,7 +497,7 @@ export default function Home() {
         </section>
 
         {/* ───────────── FAQ ───────────── */}
-        <section id="faq" className="scroll-mt-20 pb-24">
+        <section id="faq" className="anchor pb-24">
           <div className="mx-auto max-w-3xl px-5">
             <Reveal>
               <SectionHeading eyebrow="FAQ" title="Pertanyaan yang sering ditanyakan" />

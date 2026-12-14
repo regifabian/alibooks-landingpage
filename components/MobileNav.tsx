@@ -94,7 +94,7 @@ export default function MobileNav({
       <div
         aria-hidden="true"
         onClick={closeAndFocus}
-        className={`absolute inset-x-0 top-full h-[calc(100dvh-4rem)] bg-brand-dark/25 ${fade} ${
+        className={`absolute inset-x-0 top-full h-[calc(100dvh-var(--nav-h))] bg-brand-dark/25 ${fade} ${
           open ? "" : "invisible opacity-0"
         }`}
       />
@@ -102,7 +102,7 @@ export default function MobileNav({
       <div
         id="menu-hp"
         onClick={onPanelClick}
-        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain rounded-b-panel bg-white px-5 pb-6 pt-3 shadow-soft ${fade} ${
+        className={`absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto overscroll-contain rounded-b-panel bg-white px-5 pb-6 pt-3 shadow-soft ${fade} ${
           open ? "" : "invisible -translate-y-3 opacity-0"
         }`}
       >

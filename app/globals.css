@@ -113,8 +113,22 @@
   );
 }
 
+/* Tinggi navbar (SiteHeader). Dipakai juga oleh menu HP dan posisi scroll section. */
+:root {
+  --nav-h: 4rem;
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+/*
+ * Posisi berhenti saat link ke section diklik: isi pertama section mendarat
+ * 28px di bawah navbar. --anchor-inset adalah jarak isi itu dari tepi atas
+ * section, yaitu padding atasnya. Hasilnya boleh negatif.
+ */
+.anchor {
+  scroll-margin-top: calc(var(--nav-h) + 28px - var(--anchor-inset, 0px));
 }
 
 body {
