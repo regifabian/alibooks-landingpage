@@ -114,7 +114,7 @@ The download button always points to the **latest GitHub Release** of the [`alib
 // components/site.ts
 export const site = {
   name: "Ali Books",
-  version: "1.1.0",   // 👈 change this
+  version: "1.2.0",   // 👈 change this
   ...
 };
 ```

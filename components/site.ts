@@ -6,7 +6,7 @@ export const site = {
    * Kosong = Next.js memakai domain dari Vercel, atau localhost di luar Vercel.
    */
   url: "",
-  version: "1.1.0",
+  version: "1.2.0",
   /** Tahun di footer (ditulis tetap karena halaman di-prerender). */
   year: 2026,
   /** Repo app Flutter Ali Books (dipakai di footer). */
