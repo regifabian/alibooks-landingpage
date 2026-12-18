@@ -460,27 +460,17 @@ export default function Home() {
                 className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-mint/25 blur-3xl"
               />
               <div className="relative grid items-center gap-12 md:grid-cols-[1.2fr_1fr]">
-                <div>
+                <div className="max-w-lg">
                   <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
                     Siap mulai membaca?
                   </h2>
-                  <p className="mt-4 max-w-lg leading-relaxed text-white/85">
+                  <p className="mt-4 leading-relaxed text-white/85">
                     Unduh Ali Books sekarang dan temukan buku berikutnya yang ingin kamu
-                    baca. Gratis, tanpa ribet.
+                    baca. Cari judul favoritmu, simpan ke wishlist, lalu pesan dan bayar
+                    langsung dari aplikasi. Gratis, tanpa ribet.
                   </p>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <DownloadButton variant="light" />
-                    <a
-                      href={site.releasesUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="press btn btn-outline-dark"
-                    >
-                      <GithubIcon size={18} />
-                      Lihat di GitHub
-                    </a>
-                  </div>
-                  <p className="mt-4 text-xs text-white/85">
+                  <DownloadButton variant="light" className="mt-8 w-full" />
+                  <p className="mt-4 text-center text-xs text-white/85">
                     Versi {site.version} · File APK untuk Android
                   </p>
                 </div>

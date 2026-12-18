@@ -11,8 +11,6 @@ export const site = {
   year: 2026,
   /** Repo app Flutter Ali Books (dipakai di footer). */
   repoUrl: "https://github.com/regifabian/alibooks",
-  /** Link tombol "Lihat di GitHub" (repo app Flutter). */
-  releasesUrl: "https://github.com/regifabian/alibooks",
   /**
    * Link unduh langsung APK dari rilis terbaru repo `alibooks`. Nama file di
    * bagian Assets rilis GitHub harus persis "Ali-Books.apk".
